@@ -1,0 +1,13 @@
+---
+import ProfileLinks from '../components/ProfileLinks.astro';
+import { profile } from '../content/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Contato · ${profile.name}`} description="Canais profissionais de contato e colaboração com Luciano J. R. B. Júnior.">
+  <div class="container page">
+    <h1 class="page-title">Contato</h1>
+    <p class="lede">Para conversar sobre oportunidades e colaborações, entre em contato pelo LinkedIn. Para acompanhar meu trabalho técnico, acesse o GitHub.</p>
+    <ProfileLinks />
+  </div>
+</BaseLayout>

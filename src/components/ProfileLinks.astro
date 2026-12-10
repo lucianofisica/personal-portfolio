@@ -1,0 +1,29 @@
+---
+import { profile } from '../content/profile';
+
+interface Props {
+  stacked?: boolean;
+}
+
+const { stacked = false } = Astro.props;
+---
+
+<ul class:list={['link-list', { stacked }]} aria-label="Perfis profissionais">
+  {profile.links.map(({ label, href }) => (
+    <li>
+      <a class="outline-link" href={href}>{label} <span aria-hidden="true">↗</span></a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .stacked {
+    display: grid;
+  }
+
+  .stacked a {
+    inline-size: 100%;
+    justify-content: space-between;
+    background: var(--color-surface);
+  }
+</style>

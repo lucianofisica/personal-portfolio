@@ -1,0 +1,22 @@
+---
+import EducationList from '../components/EducationList.astro';
+import { profile } from '../content/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Sobre mim · ${profile.name}`} description="Trajetória de Luciano J. R. B. Júnior em Física Teórica e Computacional e formação em Engenharia de Software.">
+  <div class="container page">
+    <h1 class="page-title">Sobre mim</h1>
+    <div class="prose">
+      <p>{profile.experience} Trabalho com {profile.scientificLanguages.join(', ')} em programação científica.</p>
+      <p>Na graduação em Engenharia de Software, amplio essa base para o desenvolvimento e a manutenção de software. Tenho interesse em aplicar essa combinação a problemas de Dados e Computação Científica.</p>
+      <h2>Formação acadêmica</h2>
+      <EducationList />
+      <h2>Áreas de interesse</h2>
+      <ul>
+        {profile.interests.map((interest) => <li>{interest}</li>)}
+      </ul>
+      <p><a href="/resume/">Consultar currículo</a></p>
+    </div>
+  </div>
+</BaseLayout>

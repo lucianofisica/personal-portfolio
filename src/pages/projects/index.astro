@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import { profile } from '../../content/profile';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+---
+
+<BaseLayout title={`Projetos · ${profile.name}`} description="Catálogo de projetos e estudos de caso de Luciano J. R. B. Júnior.">
+  <div class="container page">
+    <h1 class="page-title">Projetos</h1>
+    <p class="lede">Estudos de caso sobre os problemas, as decisões técnicas e os resultados de cada projeto.</p>
+    <div class="project-list">
+      {projects.map((project) => <ProjectSummary project={project} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .project-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+</style>

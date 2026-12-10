@@ -28,7 +28,7 @@ O portfólio usa uma composição editorial de coluna única. O nome lidera a le
 ## Componentes e temas
 
 - `BaseLayout` define idioma, metadados, favicon, atalho de teclado para o conteúdo, cabeçalho e rodapé. Use `title`, `description` e o slot para o conteúdo.
-- `Header` inclui o monograma e uma lista de rotas reais com `aria-current`. Flexbox deixa os elementos quebrarem linha se o espaço for insuficiente. O monograma usa Grid para centralizar as iniciais.
+- `Header` inclui o monograma e rotas reais com `aria-current`. Flexbox organiza o cabeçalho no desktop. Em telas estreitas, Grid coloca a navegação em uma linha própria, e os links quebram linha conforme o espaço disponível. O monograma usa Grid para centralizar as iniciais.
 - `ThemeSwitcher` é um `<select>` com rótulo visível e opções Sistema, Claro e Escuro. Um script no início do documento lê a preferência antes da pintura. O seletor aplica mudanças imediatamente e grava a opção no `localStorage`.
 - Em Sistema, `color-scheme: light dark` deixa o navegador acompanhar a preferência do sistema sem um ouvinte JavaScript. `light-dark()` resolve as cores correspondentes. Com scripts desativados, o CSS continua seguindo o sistema. Com armazenamento bloqueado, o seletor funciona na página atual.
 

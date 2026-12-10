@@ -12,7 +12,7 @@ O portfólio conecta a atuação de Luciano José Rego Bezerra Júnior em Físic
 
 ## Escopo do produto
 
-- **MVP:** Home, About, Projects e detalhe de projeto, Resume, Contact e Links. Use conteúdo real, navegação enxuta, responsividade e SEO básico. O currículo começa em HTML acessível e imprimível, com PDFs fornecidos e revisados conforme disponibilidade.
+- **MVP:** Home, About, Projects e detalhe de projeto, Resume, Contact e Links. Usa conteúdo real, navegação enxuta, responsividade e SEO básico. O próprio Personal Portfolio é o primeiro estudo de caso. O currículo inicial em HTML usa dados confirmados. Versões para impressão e PDFs serão avaliados com o preenchimento do perfil.
 - **Perfil profissional e acadêmico:** experiência, formação, competências ligadas a evidências, certificações, pesquisa, publicações, tese e dissertação. Use metadados acadêmicos verificados e links oficiais. Distribua PDFs apenas com autorização. Variantes adicionais de currículo podem ser derivadas do mesmo conjunto de dados quando houver necessidade.
 - **Projetos e interatividade:** estudos de caso com categorias, tecnologias, referências e resultados reais quando disponíveis. Acrescente filtros, visualizações e integração com a API oficial do GitHub conforme o volume justificar. Dados editoriais locais mantêm o portfólio utilizável durante falhas externas.
 - **Internacionalização futura:** traduções armazenadas e revisáveis, metadados localizados, alternância para páginas equivalentes e tratamento explícito de traduções ausentes.

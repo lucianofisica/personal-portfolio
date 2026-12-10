@@ -3,27 +3,34 @@ import ThemeSwitcher from './ThemeSwitcher.astro';
 
 interface Props {
   themeStorageKey: string;
+  pathname: string;
 }
 
-const { themeStorageKey } = Astro.props;
-const navigation = [{ label: 'Início', href: '/' }];
+const { themeStorageKey, pathname } = Astro.props;
+const navigation = [
+  { label: 'Início', href: '/' },
+  { label: 'Sobre mim', href: '/about/' },
+  { label: 'Projetos', href: '/projects/' },
+  { label: 'Currículo', href: '/resume/' },
+  { label: 'Contato', href: '/contact/' },
+];
 ---
 
 <header class="site-header">
   <div class="container header-row">
     <span class="monogram" aria-hidden="true">LJ</span>
+    <ThemeSwitcher storageKey={themeStorageKey} />
     <nav aria-label="Navegação principal">
       <ul class="navigation">
         {navigation.map(({ label, href }) => (
           <li>
-            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+            <a href={href} aria-current={pathname === href ? 'page' : href !== '/' && pathname.startsWith(href) ? 'location' : undefined}>
               {label}
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    <ThemeSwitcher storageKey={themeStorageKey} />
   </div>
 </header>
 
@@ -54,7 +61,7 @@ const navigation = [{ label: 'Início', href: '/' }];
     letter-spacing: -0.06em;
   }
 
-  nav {
+  .header-row > :global(.theme-control) {
     margin-inline-start: auto;
   }
 
@@ -78,9 +85,26 @@ const navigation = [{ label: 'Início', href: '/' }];
     text-decoration: none;
   }
 
-  a[aria-current='page'], a:hover {
+  a[aria-current], a:hover {
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 42rem) {
+    .header-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+    }
+
+    .header-row > :global(.theme-control) {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
   }
 </style>

@@ -1,0 +1,9 @@
+---
+import { profile } from '../content/profile';
+---
+
+<ul>
+  {profile.education.map(({ degree, status }) => (
+    <li><strong>{degree}</strong> · {status}</li>
+  ))}
+</ul>

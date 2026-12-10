@@ -6,10 +6,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  noIndex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noIndex = false } = Astro.props;
 const themeStorageKey = 'portfolio-theme';
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = !noIndex && Astro.site ? new URL(pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -28,18 +31,32 @@ const themeStorageKey = 'portfolio-theme';
       }
     </script>
     <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+      </>
+    )}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
-    <Header themeStorageKey={themeStorageKey} />
+    <Header themeStorageKey={themeStorageKey} pathname={pathname} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
+      <div class="container footer-row">
         <small>{profile.name}</small>
+        <nav aria-label="Navegação do rodapé">
+          <a href="/links/" aria-current={pathname === '/links/' ? 'page' : undefined}>Links</a>
+        </nav>
       </div>
     </footer>
   </body>

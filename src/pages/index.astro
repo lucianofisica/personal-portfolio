@@ -1,21 +1,42 @@
 ---
+import { getCollection } from 'astro:content';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
 import { profile } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const featuredProjects = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
 ---
 
-<BaseLayout title={`${profile.name} · Portfólio`} description={profile.headline}>
+<BaseLayout title={`${profile.name} · Portfólio`} description={profile.introduction}>
   <div class="container hero">
     <h1>{profile.name}</h1>
     <p class="headline">{profile.headline}</p>
     <p class="introduction">{profile.introduction}</p>
-    <ul class="profile-links" aria-label="Perfis profissionais">
-      {profile.links.map(({ label, href }) => (
-        <li>
-          <a class="outline-link" href={href}>{label} <span aria-hidden="true">↗</span></a>
-        </li>
-      ))}
-    </ul>
+    <div class="hero-links">
+      <ul class="link-list" aria-label="Explore o portfólio">
+        <li><a class="outline-link primary-link" href="/projects/">Ver projetos</a></li>
+        <li><a class="outline-link" href="/about/">Sobre mim</a></li>
+        <li><a class="outline-link" href="/resume/">Currículo</a></li>
+      </ul>
+      <ProfileLinks />
+    </div>
   </div>
+  {featuredProjects.length > 0 && (
+    <section class="container page-section" aria-labelledby="featured-title">
+      <h2 id="featured-title" class="section-title">Projetos em destaque</h2>
+      <div class="featured-projects">
+        {featuredProjects.map((project) => <ProjectSummary project={project} heading="h3" />)}
+      </div>
+    </section>
+  )}
+  <section class="container page-section" aria-labelledby="interests-title">
+    <h2 id="interests-title" class="section-title">Áreas de interesse</h2>
+    <ul class="interests">
+      {profile.interests.map((interest) => <li>{interest}</li>)}
+    </ul>
+  </section>
 </BaseLayout>
 
 <style>
@@ -57,12 +78,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--color-muted);
   }
 
-  .profile-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  .hero-links,
+  .featured-projects {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .hero-links {
     margin-block: var(--space-8) 0;
-    padding: 0;
-    list-style: none;
+  }
+
+  .primary-link {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .primary-link:hover {
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+
+  .interests {
+    margin: 0;
+    padding-inline-start: var(--space-6);
+    color: var(--color-muted);
   }
 </style>

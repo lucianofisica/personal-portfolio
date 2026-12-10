@@ -21,7 +21,7 @@ O código-fonte fica no [repositório público oficial](https://github.com/lucia
 
 Abra o endereço indicado no terminal após iniciar `dev` ou `preview`. Para a prévia, rode o build primeiro e execute-o novamente após mudar os arquivos que deseja conferir.
 
-A Home está em `/`, com conteúdo em `src/content/profile.ts` e temas Sistema, Claro e Escuro. O endereço padrão de desenvolvimento é `http://localhost:4321`.
+O MVP inclui Home, Sobre mim, Projetos, primeiro estudo de caso, Currículo, Contato e Links profissionais, com temas Sistema, Claro e Escuro. Consulte o [guia de conteúdo](docs/CONTENT_GUIDELINES.md) para editar o perfil ou adicionar projetos. O endereço padrão de desenvolvimento é `http://localhost:4321`.
 
 A URL oficial do domínio registrado está em `astro.config.mjs`. O desenvolvimento e a prévia servem os arquivos localmente e independem do domínio, do DNS e da Cloudflare.
 
