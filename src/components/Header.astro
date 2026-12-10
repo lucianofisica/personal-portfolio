@@ -1,0 +1,86 @@
+---
+import ThemeSwitcher from './ThemeSwitcher.astro';
+
+interface Props {
+  themeStorageKey: string;
+}
+
+const { themeStorageKey } = Astro.props;
+const navigation = [{ label: 'Início', href: '/' }];
+---
+
+<header class="site-header">
+  <div class="container header-row">
+    <span class="monogram" aria-hidden="true">LJ</span>
+    <nav aria-label="Navegação principal">
+      <ul class="navigation">
+        {navigation.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeSwitcher storageKey={themeStorageKey} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-block-end: var(--border);
+    background: var(--color-surface);
+  }
+
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) clamp(var(--space-3), 4vw, var(--space-6));
+    min-block-size: 4.5rem;
+    padding-block: var(--space-2);
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radius);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+
+  nav {
+    margin-inline-start: auto;
+  }
+
+  .navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    padding-inline: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  a[aria-current='page'], a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+</style>

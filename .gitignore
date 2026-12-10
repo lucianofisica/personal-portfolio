@@ -1,0 +1,17 @@
+# Build output and local caches
+dist/
+.astro/
+.npm-cache/
+node_modules/
+*.log
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.vscode/
+*.local
+*.pem
+*.key
+.DS_Store
+Thumbs.db

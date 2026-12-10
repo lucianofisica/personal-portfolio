@@ -1,0 +1,68 @@
+---
+import { profile } from '../content/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`${profile.name} · Portfólio`} description={profile.headline}>
+  <div class="container hero">
+    <h1>{profile.name}</h1>
+    <p class="headline">{profile.headline}</p>
+    <p class="introduction">{profile.introduction}</p>
+    <ul class="profile-links" aria-label="Perfis profissionais">
+      {profile.links.map(({ label, href }) => (
+        <li>
+          <a class="outline-link" href={href}>{label} <span aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--section-space);
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+    max-inline-size: 14ch;
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 760;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  h1::before {
+    display: block;
+    inline-size: var(--space-8);
+    block-size: 0.2rem;
+    margin-block-end: var(--space-6);
+    background: var(--color-accent);
+    content: '';
+  }
+
+  .headline {
+    max-inline-size: 47ch;
+    margin-block: var(--space-6) 0;
+    color: var(--color-accent);
+    font-size: var(--text-lead);
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .introduction {
+    max-inline-size: var(--measure);
+    margin-block: var(--space-4) 0;
+    color: var(--color-muted);
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-8) 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+interface Props {
+  storageKey: string;
+}
+
+const { storageKey } = Astro.props;
+---
+
+<label class="theme-control" for="theme-preference" hidden>
+  <span>Tema</span>
+  <select id="theme-preference" data-storage-key={storageKey}>
+    <option value="system">Sistema</option>
+    <option value="light">Claro</option>
+    <option value="dark">Escuro</option>
+  </select>
+</label>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#theme-preference');
+  const label = select?.closest('label');
+  const storageKey = select?.dataset.storageKey;
+
+  if (select && label && storageKey) {
+    const root = document.documentElement;
+    select.value = root.dataset.theme ?? 'system';
+    label.hidden = false;
+
+    select.addEventListener('change', () => {
+      const preference = select.value;
+      if (preference === 'light' || preference === 'dark') {
+        root.dataset.theme = preference;
+      } else {
+        delete root.dataset.theme;
+      }
+
+      try {
+        localStorage.setItem(storageKey, preference);
+      } catch {
+        // A escolha continua válida na página atual.
+      }
+    });
+  }
+</script>
+
+<style>
+  .theme-control:not([hidden]) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  select {
+    min-block-size: var(--target-size);
+    padding-inline: var(--space-2);
+    border: var(--border-width) solid var(--color-control-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+</style>

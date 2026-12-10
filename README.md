@@ -1,0 +1,28 @@
+# Personal Portfolio
+
+Portfólio profissional, acadêmico, científico e tecnológico de Luciano J. R. B. Júnior. O projeto também serve como prática de Engenharia de Software, com entregas incrementais e decisões documentadas.
+
+O código-fonte fica no [repositório público oficial](https://github.com/lucianofisica/personal-portfolio), na branch `main`. A política de validação, commits e sincronização está em [AGENTS.md](AGENTS.md#versionamento).
+
+## Stack e pré-requisitos
+
+- Astro com geração estática, TypeScript strict, HTML semântico e CSS nativo com tokens.
+- Node.js 24.x, npm 12.x e Git. A instalação usa o `package-lock.json`.
+
+## Executar no PowerShell
+
+| Comando | Para que serve |
+| --- | --- |
+| `npm.cmd ci` | Instala as versões do lockfile. |
+| `npm.cmd run dev` | Inicia o servidor de desenvolvimento, com atualização ao salvar. |
+| `npm.cmd run check` | Verifica os tipos em arquivos `.astro` e TypeScript. |
+| `npm.cmd run build` | Gera os arquivos de produção em `dist/`. |
+| `npm.cmd run preview` | Serve localmente o resultado do último build. |
+
+Abra o endereço indicado no terminal após iniciar `dev` ou `preview`. Para a prévia, rode o build primeiro e execute-o novamente após mudar os arquivos que deseja conferir.
+
+A Home está em `/`, com conteúdo em `src/content/profile.ts` e temas Sistema, Claro e Escuro. O endereço padrão de desenvolvimento é `http://localhost:4321`.
+
+O destino de produção está declarado em `astro.config.mjs`. O desenvolvimento e a prévia servem os arquivos localmente e independem do domínio, do DNS e da Cloudflare.
+
+Consulte o [contexto e a estratégia de publicação](docs/PROJECT_CONTEXT.md), o [Design System](docs/DESIGN_SYSTEM.md), o [estado atual](docs/PROJECT_STATUS.md) e o [roadmap](docs/ROADMAP.md).
