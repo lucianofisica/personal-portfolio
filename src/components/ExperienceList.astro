@@ -1,0 +1,52 @@
+---
+interface Props {
+  entries: { role: string; organization: string; location?: string; period: string; activities: string[] }[];
+  compact?: boolean;
+}
+
+const { entries, compact = false } = Astro.props;
+---
+
+<ul class="experience-list">
+  {entries.map(({ role, organization, location, period, activities }) => (
+    <li>
+      <h3>{role} · {organization}</h3>
+      <p>{period}{location && ` · ${location}`}</p>
+      {!compact && <ul class="activities">{activities.map((activity) => <li>{activity}</li>)}</ul>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .experience-list {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    border-inline-start: var(--border);
+  }
+
+  .experience-list > li {
+    padding-inline-start: var(--space-4);
+    break-inside: avoid;
+  }
+
+  .experience-list > li + li {
+    margin-block-start: var(--space-4);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--text-body);
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  .activities {
+    margin-block: var(--space-2) 0;
+    padding-inline-start: var(--space-4);
+  }
+</style>

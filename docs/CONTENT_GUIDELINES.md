@@ -2,7 +2,15 @@
 
 ## Perfil e links profissionais
 
-Edite `src/content/profile.ts` para atualizar nome, apresentação, formação, experiência, interesses e links. As páginas reutilizam esses dados. Cadastre apenas destinos confirmados com rótulo descritivo. Revise o texto junto com Luciano antes da publicação do site. Campos de currículo entram à medida que as informações públicas forem aprovadas.
+Edite `src/content/profile.ts` para atualizar nome, localização, apresentações, formação, interesses e links profissionais e acadêmicos. Atualize o campo `email` para alterar o `mailto:` nas páginas. Na formação, mantenha instituição, período, situação e previsão de conclusão quando aplicável. Área, tese e dissertação são opcionais. Cadastre apenas destinos confirmados com rótulo descritivo.
+
+Edite `src/content/career.ts` para atualizar experiências profissionais e científicas, competências, idiomas e cursos. Use períodos explícitos para vínculos simultâneos e mantenha as atividades verificáveis. O componente de experiências usa os mesmos dados em versão resumida no Sobre mim e detalhada no Currículo. Diferencie níveis autodeclarados, prática em projetos e conhecimentos em desenvolvimento. Para cadastrar um curso, informe título, instituição, ano e carga horária. Use a nota opcional para esclarecer a origem da formação.
+
+## Fotografia e currículo
+
+Quando a foto do ACTP 2026 estiver disponível, preserve o original fora do Git e prepare uma cópia WebP dimensionada para a web. Revise informações visíveis no crachá, remova metadados desnecessários e declare dimensões e texto alternativo informativo ao incorporar a imagem ao Sobre mim.
+
+O currículo HTML em `/resume/` usa os dados do perfil e de carreira e oferece a impressão nativa do navegador. Para publicar versões compacta e completa em PDF, revise a previsão de julho de 2027, o e-mail público, a paginação, a legibilidade e os metadados. Remova dados privados e peça aprovação específica de cada PDF antes de adicionar o arquivo e seu link. Mantenha os documentos Word originais fora do repositório.
 
 ## Adicionar um projeto
 

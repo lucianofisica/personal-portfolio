@@ -1,5 +1,8 @@
 ---
 import EducationList from '../components/EducationList.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import { certificatesRepository, courses, professionalExperience, programmingLanguages, scientificExperience, skillGroups, spokenLanguages } from '../content/career';
 import { profile } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -7,19 +10,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title={`Currículo · ${profile.name}`} description="Currículo em HTML de Luciano J. R. B. Júnior, com formação acadêmica e experiência em computação científica.">
   <div class="container page">
     <h1 class="page-title">Currículo</h1>
-    <p class="lede">{profile.name} · {profile.headline}</p>
+    <p class="resume-name">{profile.fullName}</p>
+    <p class="resume-contact">{profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    <p class="lede">{profile.resumeSummary}</p>
+    <button class="outline-link print-action" type="button" hidden>Imprimir ou salvar como PDF</button>
     <div class="prose">
+      <section class="content-section" aria-labelledby="resume-professional">
+        <h2 id="resume-professional">Experiência profissional</h2>
+        <ExperienceList entries={professionalExperience} />
+      </section>
+      <section class="content-section" aria-labelledby="resume-scientific">
+        <h2 id="resume-scientific">Experiência científica</h2>
+        <ExperienceList entries={scientificExperience} />
+      </section>
       <section class="content-section" aria-labelledby="resume-education">
         <h2 id="resume-education">Formação acadêmica</h2>
         <EducationList />
       </section>
-      <section class="content-section" aria-labelledby="resume-experience">
-        <h2 id="resume-experience">Experiência científica</h2>
-        <p>{profile.experience}</p>
+      <section class="content-section" aria-labelledby="resume-skills">
+        <h2 id="resume-skills">Competências técnicas</h2>
+        <h3>Linguagens de programação</h3>
+        <p>Níveis declarados no currículo.</p>
+        <ul class="programming-list">
+          {programmingLanguages.map(({ name, level }) => <li><strong>{name}</strong> · {level}</li>)}
+        </ul>
+        <dl>
+          {skillGroups.map(({ title, details }) => <div><dt>{title}</dt><dd>{details}</dd></div>)}
+        </dl>
+      </section>
+      <section class="content-section" aria-labelledby="resume-courses">
+        <h2 id="resume-courses">Cursos e certificações</h2>
+        <ul class="course-list">
+          {courses.map(({ title, institution, year, hours, note }) => (
+            <li><strong>{title}</strong><p>{institution} · {year} · {hours} h</p>{note && <p>{note}</p>}</li>
+          ))}
+        </ul>
+        <a class="text-action" href={certificatesRepository}>Repositório de certificados <span aria-hidden="true">↗</span></a>
       </section>
       <section class="content-section" aria-labelledby="resume-languages">
-        <h2 id="resume-languages">Programação científica</h2>
-        <ul>{profile.scientificLanguages.map((language) => <li>{language}</li>)}</ul>
+        <h2 id="resume-languages">Idiomas</h2>
+        <dl>
+          {spokenLanguages.map(({ name, details }) => <div><dt>{name}</dt><dd>{details}</dd></div>)}
+        </dl>
+      </section>
+      <section class="content-section" aria-labelledby="resume-profiles">
+        <h2 id="resume-profiles">Perfis profissionais</h2>
+        <ProfileLinks />
+        <a class="text-action" href="/links/#academic-profiles">Ver perfis acadêmicos</a>
       </section>
       <section class="content-section" aria-labelledby="resume-projects">
         <h2 id="resume-projects">Projetos</h2>
@@ -28,3 +65,127 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('.print-action');
+  if (printButton) {
+    printButton.addEventListener('click', () => window.print());
+    printButton.hidden = false;
+  }
+</script>
+
+<style>
+  .resume-name {
+    margin-block: 0 var(--space-1);
+    font-size: var(--text-lead);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-contact {
+    margin-block: 0 var(--space-4);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .print-action {
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .print-action[hidden] {
+    display: none;
+  }
+
+  .print-action:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .programming-list,
+  .course-list {
+    padding-inline-start: var(--space-4);
+  }
+
+  dl > div + div,
+  .course-list > li + li {
+    margin-block-start: var(--space-3);
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd,
+  .course-list p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm 16mm;
+    }
+
+    :global(.site-header), :global(.site-footer), :global(.skip-link), .print-action {
+      display: none;
+    }
+
+    :global(body) {
+      --color-background: white;
+      --color-text: #111;
+      --color-muted: #333;
+      --color-accent: #111;
+      --color-border: #aaa;
+      --text-small: 9.5pt;
+      --text-body: 10.5pt;
+      --text-lead: 12pt;
+      --space-1: 2pt;
+      --space-2: 3pt;
+      --space-3: 5pt;
+      --space-4: 7pt;
+      display: block;
+      min-block-size: auto;
+      color-scheme: light;
+      line-height: 1.4;
+    }
+
+    .page, .prose, .lede {
+      inline-size: 100%;
+      max-inline-size: none;
+      padding: 0;
+    }
+
+    .page-title {
+      margin-block-end: 3pt;
+      font-size: 19pt;
+    }
+
+    .lede {
+      margin-block-end: 0;
+    }
+
+    .content-section {
+      margin-block-start: 8pt;
+      padding-block-start: 5pt;
+    }
+
+    h2, h3, dt {
+      break-after: avoid;
+    }
+
+    .course-list li, dl > div {
+      break-inside: avoid;
+    }
+
+    .text-action, :global(.link-list .outline-link) {
+      min-block-size: auto;
+      padding: 0;
+      border: 0;
+      color: #111;
+      text-decoration: underline;
+    }
+  }
+</style>

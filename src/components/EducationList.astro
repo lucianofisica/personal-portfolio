@@ -3,10 +3,12 @@ import { profile } from '../content/profile';
 ---
 
 <ul class="education-list">
-  {profile.education.map(({ degree, status }) => (
+  {profile.education.map(({ degree, institution, period, status, area, research }) => (
     <li>
       <strong>{degree}</strong>
-      <span>{status}</span>
+      <span>{institution} · {period}</span>
+      <span>{status}{area && ` · ${area}`}</span>
+      {research && <span>{research.type} · {research.title}</span>}
     </li>
   ))}
 </ul>
@@ -22,6 +24,7 @@ import { profile } from '../content/profile';
     display: grid;
     gap: var(--space-1);
     padding-block: var(--space-2);
+    break-inside: avoid;
   }
 
   li + li {

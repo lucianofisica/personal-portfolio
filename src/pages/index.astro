@@ -13,7 +13,7 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.fea
   <div class="container hero">
     <h1>{profile.name}</h1>
     <p class="headline">{profile.headline}</p>
-    <p class="introduction">{profile.introduction}</p>
+    <p class="introduction"><strong>{profile.concept}.</strong> {profile.introduction}</p>
     <div class="hero-links">
       <ul class="link-list" aria-label="Explore o portfólio">
         <li><a class="outline-link primary-link" href="/projects/">Ver projetos</a></li>
@@ -21,6 +21,7 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.fea
         <li><a class="outline-link" href="/resume/">Currículo</a></li>
       </ul>
       <ProfileLinks />
+      <a class="text-action" href="/links/#academic-profiles">Perfis acadêmicos</a>
     </div>
   </div>
   {featuredProjects.length > 0 && (

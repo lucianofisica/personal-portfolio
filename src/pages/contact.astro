@@ -7,15 +7,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title={`Contato · ${profile.name}`} description="Canais profissionais de contato e colaboração com Luciano J. R. B. Júnior.">
   <div class="container page">
     <h1 class="page-title">Contato</h1>
-    <p class="lede">Para conversar sobre oportunidades e colaborações, entre em contato pelo LinkedIn. Para acompanhar meu trabalho técnico, acesse o GitHub.</p>
-    <div class="contact-links">
-      <ProfileLinks stacked />
+    <p class="lede">Para conversar sobre oportunidades profissionais, projetos ou colaborações acadêmicas, escreva por e-mail.</p>
+    <div class="prose">
+      <a class="text-action" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <p>{profile.location}</p>
+      <section class="content-section" aria-labelledby="contact-profiles">
+        <h2 id="contact-profiles">Perfis profissionais</h2>
+        <ProfileLinks />
+        <a class="text-action" href="/links/#academic-profiles">Ver perfis acadêmicos</a>
+      </section>
     </div>
   </div>
 </BaseLayout>
-
-<style>
-  .contact-links {
-    max-inline-size: 29rem;
-  }
-</style>
