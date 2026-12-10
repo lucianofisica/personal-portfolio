@@ -6,13 +6,13 @@ Ordem aprovada pela Atualização de Arquitetura 001, com estratégia de produç
 | --- | --- |
 | 0 — Auditoria e planejamento | Ambiente auditado, requisitos avaliados e arquitetura aprovada. |
 | 1A — Project Foundation | Astro estático, TypeScript strict, Git local, Home provisória em português e documentação inicial. |
-| 1B — Design System | Identidade visual inicial, tokens, componentes básicos, temas Claro, Escuro e Sistema e URL pretendida no Astro. |
+| 1B — Design System | Identidade visual inicial, tokens, componentes básicos e temas Claro, Escuro e Sistema. A Atualização 004 confirma o registro do domínio oficial já configurado no Astro. |
 | 2 — Core Portfolio / MVP | Home, About, Projects, detalhe de projeto, Resume, Contact e Links em português. |
 | 3 — Professional Profile | Experiência, formação, competências e certificações verificadas. |
 | 4 — Academic Profile | Pesquisa, publicações, tese, dissertação e perfis acadêmicos. |
 | 5 — Interactive Portfolio | Filtros, gráficos ou integrações guiados por necessidades concretas. |
 | 6 — Internationalization | Versões em inglês e navegação entre equivalentes, preservando as URLs em português. |
-| 7 — Production Release | Revisão de qualidade e privacidade, CI/CD com GitHub, publicação estática na Cloudflare e configuração do domínio mediante autorização. |
+| 7 — Production Release | Revisão de qualidade e privacidade, CI/CD com GitHub, publicação estática na Cloudflare e configuração de DNS do domínio oficial mediante autorização. |
 | 8 — Technical Blog | Artigos técnicos, recursos editoriais e RSS conforme o conteúdo. |
 | 9 — Computational Lab | Primeiro experimento interativo com explicação, validação numérica e avaliação de desempenho. |
 | Evolução contínua | Novos conteúdos, experimentos e ajustes de qualidade. |

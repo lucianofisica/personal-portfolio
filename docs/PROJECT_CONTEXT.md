@@ -22,13 +22,13 @@ O portfólio conecta a atuação de Luciano José Rego Bezerra Júnior em Físic
 
 ## Produção e hospedagem
 
-A Atualização de Arquitetura 002 definiu `https://lucianojrbjunior.dev.br` como a URL pretendida e Registro.br como registrador. A aquisição ainda não foi confirmada. O valor de `site` está em `astro.config.mjs`. O desenvolvimento em `http://localhost:4321` é independente de domínio, DNS e hospedagem.
+A Atualização de Arquitetura 004 confirma `https://lucianojrbjunior.dev.br` como a URL oficial do projeto. O domínio foi contratado pelo Registro.br em 10/12/2026 por um ano. A ativação e a data de vencimento estão pendentes de confirmação no painel do registrador. O valor de `site` está em `astro.config.mjs`. O desenvolvimento em `http://localhost:4321` é independente de domínio, DNS e hospedagem.
 
 A plataforma escolhida é a Cloudflare, preferencialmente com Workers Static Assets. O artefato `dist/` continua portável. A Atualização de Arquitetura 003 estabelece o versionamento no GitHub. A Fase 7 acrescentará CI/CD ao fluxo desenvolvimento → validação → commit → push → CI → build → CD → deploy. O pipeline deve prever instalação pelo lockfile, checagem de tipos, lint quando configurado, testes, build, deploy condicionado à aprovação das verificações, prévias quando úteis e rollback.
 
 Imagens, fotos, PDFs, vídeos, gráficos, dashboards, equações, visualizações 3D, simulações e modelos de ML poderão ser adicionados conforme a demanda. Priorize execução no navegador quando adequada. YouTube poderá hospedar vídeos longos. Cloudflare R2 é candidato para arquivos maiores e datasets, após avaliação de limites e custos.
 
-O objetivo é manter a infraestrutura gratuita sempre que possível. Registro e renovação do domínio são os únicos custos inicialmente previstos. Compras, recursos que possam gerar cobrança e publicação exigem autorização. A Fase 1B configura a URL pretendida e documenta a estratégia.
+O objetivo é manter a infraestrutura gratuita sempre que possível. Registro e renovação do domínio são os únicos custos inicialmente previstos. Compras, recursos que possam gerar cobrança e publicação exigem autorização.
 
 ## Colaboração e integridade editorial
 

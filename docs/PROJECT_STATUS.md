@@ -9,7 +9,7 @@
 - Astro `7.4.14` com `output: 'static'` e TypeScript `6.0.3` com o preset `strict`.
 - Home na raiz `/`, com `lang="pt-BR"`, identidade LJ, favicon, cabeçalho, rodapé e links para GitHub e LinkedIn. O conteúdo do perfil permanece separado do layout. A versão em inglês fica para a Fase 6.
 - Design System com tokens semânticos, layout fluido e temas Sistema, Claro e Escuro. A preferência é salva no navegador e aplicada antes da renderização. Veja [Design System](DESIGN_SYSTEM.md).
-- URL pretendida em `astro.config.mjs` e estratégia de Cloudflare Workers Static Assets documentada no [contexto](PROJECT_CONTEXT.md#produção-e-hospedagem). Desenvolvimento e prévia são locais. Registro, DNS, CI/CD e deploy ficam para a fase de publicação.
+- Domínio oficial registrado na Atualização 004 e URL já configurada em `astro.config.mjs`. O [contexto](PROJECT_CONTEXT.md#produção-e-hospedagem) reúne os dados do registro e a estratégia com Cloudflare Workers Static Assets. Desenvolvimento e prévia são locais. DNS, CI/CD e deploy ficam para a fase de publicação.
 - Dependências diretas limitadas a `astro`, `@astrojs/check` `0.9.12` e `typescript`, com lockfile npm. Validação feita com Node.js `24.18.1`, npm `12.2.1` e Git `2.55.0.windows.3`.
 
 ## Validação executada
@@ -36,4 +36,5 @@ A Fase 1B preservou o manifesto e o lockfile. A Home usa um favicon PNG próprio
 
 ## Pendências
 
+- Confirmar a ativação e a data de vencimento no painel do Registro.br.
 - Autorização do Luciano antes de iniciar a Fase 2.
