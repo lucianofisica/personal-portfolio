@@ -9,6 +9,7 @@ technologies:
   - Markdown
 status: Em desenvolvimento
 featured: true
+repository: https://github.com/lucianofisica/personal-portfolio
 ---
 
 ## Motivação e objetivos

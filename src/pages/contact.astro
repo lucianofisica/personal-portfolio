@@ -8,6 +8,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="container page">
     <h1 class="page-title">Contato</h1>
     <p class="lede">Para conversar sobre oportunidades e colaborações, entre em contato pelo LinkedIn. Para acompanhar meu trabalho técnico, acesse o GitHub.</p>
-    <ProfileLinks />
+    <div class="contact-links">
+      <ProfileLinks stacked />
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .contact-links {
+    max-inline-size: 29rem;
+  }
+</style>

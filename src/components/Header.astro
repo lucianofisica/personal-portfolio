@@ -88,6 +88,7 @@ const navigation = [
   a[aria-current], a:hover {
     color: var(--color-accent);
     text-decoration: underline;
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
   }
 
@@ -99,6 +100,10 @@ const navigation = [
 
     nav {
       grid-column: 1 / -1;
+    }
+
+    .navigation {
+      gap: 0 var(--space-2);
     }
 
     .header-row > :global(.theme-control) {

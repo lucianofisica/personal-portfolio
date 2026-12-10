@@ -17,6 +17,7 @@ Edite `src/content/profile.ts` para atualizar nome, apresentação, formação, 
 | `technologies` | Lista obrigatória com pelo menos uma tecnologia usada. |
 | `status` | `Em desenvolvimento`, `Concluído` ou `Arquivado`. |
 | `featured` | Opcional. Use `true` para destacar na Home. |
+| `repository` | URL HTTPS opcional do repositório oficial no GitHub. Aparece no catálogo e no estudo de caso. |
 | `links` | Lista opcional de objetos com `label` e `url` HTTPS para demonstrações, documentação e repositórios autorizados. |
 
 A Content Collection valida os metadados no build. O catálogo lê a coleção, e `getStaticPaths()` gera automaticamente a página de cada entrada.

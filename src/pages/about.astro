@@ -10,13 +10,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="prose">
       <p>{profile.experience} Trabalho com {profile.scientificLanguages.join(', ')} em programação científica.</p>
       <p>Na graduação em Engenharia de Software, amplio essa base para o desenvolvimento e a manutenção de software. Tenho interesse em aplicar essa combinação a problemas de Dados e Computação Científica.</p>
-      <h2>Formação acadêmica</h2>
-      <EducationList />
-      <h2>Áreas de interesse</h2>
-      <ul>
-        {profile.interests.map((interest) => <li>{interest}</li>)}
-      </ul>
-      <p><a href="/resume/">Consultar currículo</a></p>
+      <section class="content-section" aria-labelledby="about-education">
+        <h2 id="about-education">Formação acadêmica</h2>
+        <EducationList />
+      </section>
+      <section class="content-section" aria-labelledby="about-interests">
+        <h2 id="about-interests">Áreas de interesse</h2>
+        <ul>
+          {profile.interests.map(({ title }) => <li>{title}</li>)}
+        </ul>
+      </section>
+      <a class="text-action" href="/resume/">Consultar currículo</a>
     </div>
   </div>
 </BaseLayout>

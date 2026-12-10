@@ -2,8 +2,34 @@
 import { profile } from '../content/profile';
 ---
 
-<ul>
+<ul class="education-list">
   {profile.education.map(({ degree, status }) => (
-    <li><strong>{degree}</strong> · {status}</li>
+    <li>
+      <strong>{degree}</strong>
+      <span>{status}</span>
+    </li>
   ))}
 </ul>
+
+<style>
+  .education-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+  }
+
+  li + li {
+    border-block-start: var(--border);
+  }
+
+  span {
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+</style>

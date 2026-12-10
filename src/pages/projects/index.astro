@@ -12,15 +12,22 @@ const projects = (await getCollection('projects'))
   <div class="container page">
     <h1 class="page-title">Projetos</h1>
     <p class="lede">Estudos de caso sobre os problemas, as decisões técnicas e os resultados de cada projeto.</p>
-    <div class="project-list">
-      {projects.map((project) => <ProjectSummary project={project} />)}
-    </div>
+    {projects.length > 0 ? (
+      <div class="project-grid">
+        {projects.map((project) => <ProjectSummary project={project} />)}
+      </div>
+    ) : (
+      <p class="empty-state">Ainda não há projetos disponíveis no catálogo.</p>
+    )}
   </div>
 </BaseLayout>
 
 <style>
-  .project-list {
-    display: grid;
-    gap: var(--space-4);
+  .empty-state {
+    max-inline-size: var(--measure);
+    padding: var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
   }
 </style>

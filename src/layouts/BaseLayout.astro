@@ -55,6 +55,7 @@ const canonical = !noIndex && Astro.site ? new URL(pathname, Astro.site).href : 
       <div class="container footer-row">
         <small>{profile.name}</small>
         <nav aria-label="Navegação do rodapé">
+          <a href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Contato</a>
           <a href="/links/" aria-current={pathname === '/links/' ? 'page' : undefined}>Links</a>
         </nav>
       </div>

@@ -9,14 +9,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1 class="page-title">Currículo</h1>
     <p class="lede">{profile.name} · {profile.headline}</p>
     <div class="prose">
-      <h2>Formação acadêmica</h2>
-      <EducationList />
-      <h2>Experiência científica</h2>
-      <p>{profile.experience}</p>
-      <h2>Programação científica</h2>
-      <ul>{profile.scientificLanguages.map((language) => <li>{language}</li>)}</ul>
-      <h2>Projetos</h2>
-      <p>Consulte o <a href="/projects/">catálogo de projetos</a> para acessar os estudos de caso.</p>
+      <section class="content-section" aria-labelledby="resume-education">
+        <h2 id="resume-education">Formação acadêmica</h2>
+        <EducationList />
+      </section>
+      <section class="content-section" aria-labelledby="resume-experience">
+        <h2 id="resume-experience">Experiência científica</h2>
+        <p>{profile.experience}</p>
+      </section>
+      <section class="content-section" aria-labelledby="resume-languages">
+        <h2 id="resume-languages">Programação científica</h2>
+        <ul>{profile.scientificLanguages.map((language) => <li>{language}</li>)}</ul>
+      </section>
+      <section class="content-section" aria-labelledby="resume-projects">
+        <h2 id="resume-projects">Projetos</h2>
+        <a class="text-action" href="/projects/">Consultar catálogo de projetos</a>
+      </section>
     </div>
   </div>
 </BaseLayout>

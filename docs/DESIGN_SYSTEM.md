@@ -2,7 +2,7 @@
 
 ## Conceito visual
 
-O portfólio usa uma composição editorial de coluna única. O nome lidera a leitura, seguido da descrição profissional, do texto de apresentação e dos perfis externos. Uma linha de acento e o monograma LJ identificam o site. A fonte do sistema evita downloads e acompanha as convenções da plataforma.
+O portfólio usa uma composição editorial. Na Home, o nome pode ocupar a largura do contêiner, enquanto a apresentação mantém linhas mais curtas. Os blocos de interesse e o catálogo se distribuem em colunas conforme o espaço. Uma linha de acento e o monograma LJ identificam o site. A fonte do sistema evita downloads e acompanha as convenções da plataforma.
 
 ## Paleta
 
@@ -30,6 +30,7 @@ O portfólio usa uma composição editorial de coluna única. O nome lidera a le
 - `BaseLayout` define idioma, metadados, favicon, atalho de teclado para o conteúdo, cabeçalho e rodapé. Use `title`, `description` e o slot para o conteúdo.
 - `Header` inclui o monograma e rotas reais com `aria-current`. Flexbox organiza o cabeçalho no desktop. Em telas estreitas, Grid coloca a navegação em uma linha própria, e os links quebram linha conforme o espaço disponível. O monograma usa Grid para centralizar as iniciais.
 - `ThemeSwitcher` é um `<select>` com rótulo visível e opções Sistema, Claro e Escuro. Um script no início do documento lê a preferência antes da pintura. O seletor aplica mudanças imediatamente e grava a opção no `localStorage`.
+- `ProjectSummary` usa a mesma hierarquia na Home e no catálogo. Categoria e status ficam acima do título, tecnologias aparecem como uma lista e ações identificam seus destinos. Os estudos de caso têm largura de leitura limitada e estilos para Markdown, imagens, tabelas e blocos de código.
 - Em Sistema, `color-scheme: light dark` deixa o navegador acompanhar a preferência do sistema sem um ouvinte JavaScript. `light-dark()` resolve as cores correspondentes. Com scripts desativados, o CSS continua seguindo o sistema. Com armazenamento bloqueado, o seletor funciona na página atual.
 
 ## Responsividade e acessibilidade

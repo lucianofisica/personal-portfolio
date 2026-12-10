@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import ProjectTechnologies from '../../components/ProjectTechnologies.astro';
 import { profile } from '../../content/profile';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -16,27 +17,32 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, category, technologies, status, links } = project.data;
+const { title, description, category, technologies, status, repository, links } = project.data;
 const { Content } = await render(project);
 ---
 
 <BaseLayout title={`${title} · Projetos · ${profile.name}`} description={description}>
   <article class="container page">
-    <p class="project-back"><a href="/projects/">← Todos os projetos</a></p>
-    <h1 class="page-title">{title}</h1>
-    <p class="lede">{description}</p>
-    <div class="prose">
+    <header class="project-heading">
+      <a class="text-action project-back" href="/projects/"><span aria-hidden="true">←</span> Todos os projetos</a>
+      <h1 class="page-title">{title}</h1>
+      <p class="lede">{description}</p>
       <dl class="project-facts">
         <div><dt>Categoria</dt><dd>{category}</dd></div>
-        <div><dt>Status</dt><dd>{status}</dd></div>
-        <div><dt>Tecnologias</dt><dd>{technologies.join(', ')}</dd></div>
+        <div><dt>Status</dt><dd><span class="project-status">{status}</span></dd></div>
+        <div><dt>Tecnologias</dt><dd><ProjectTechnologies technologies={technologies} /></dd></div>
       </dl>
+    </header>
+    <div class="prose case-content">
       <Content />
-      {links.length > 0 && (
-        <>
-          <h2>Links externos</h2>
-          <ul>{links.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}</ul>
-        </>
+      {(repository || links.length > 0) && (
+        <section class="content-section" aria-labelledby="project-links">
+          <h2 id="project-links">Links do projeto</h2>
+          <ul class="link-list">
+            {repository && <li><a class="outline-link" href={repository}>Repositório no GitHub</a></li>}
+            {links.map(({ label, url }) => <li><a class="outline-link" href={url}>{label}</a></li>)}
+          </ul>
+        </section>
       )}
     </div>
   </article>
@@ -44,18 +50,20 @@ const { Content } = await render(project);
 
 <style>
   .project-back {
-    margin-block: 0 var(--space-4);
+    margin-block-end: var(--space-3);
   }
 
   .project-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-3);
+    gap: var(--space-4) var(--space-8);
+    margin-block: 0 var(--space-8);
+    padding-block: var(--space-4);
     border-block: var(--border);
   }
 
   dt {
+    margin-block-end: var(--space-2);
     color: var(--color-muted);
     font-size: var(--text-small);
     font-weight: 650;
@@ -63,5 +71,40 @@ const { Content } = await render(project);
 
   dd {
     margin-inline-start: 0;
+  }
+
+  .case-content :global(h2) {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+    line-height: 1.25;
+  }
+
+  .case-content :global(:is(ul, ol):not(.link-list, .technologies)) {
+    padding-inline-start: var(--space-6);
+  }
+
+  .case-content :global(:is(img, video, iframe, figure)) {
+    max-inline-size: 100%;
+  }
+
+  .case-content :global(:is(pre, figure, table)) {
+    margin: var(--space-6) 0;
+  }
+
+  .case-content :global(pre) {
+    overflow-x: auto;
+    padding: var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  .case-content :global(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  .case-content :global(:is(th, td)) {
+    padding: var(--space-2);
+    border-block-end: var(--border);
+    text-align: start;
   }
 </style>

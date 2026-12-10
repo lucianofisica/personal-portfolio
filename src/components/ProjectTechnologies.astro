@@ -1,0 +1,30 @@
+---
+interface Props {
+  technologies: string[];
+}
+
+const { technologies } = Astro.props;
+---
+
+<ul class="technologies" aria-label="Tecnologias">
+  {technologies.map((technology) => <li>{technology}</li>)}
+</ul>
+
+<style>
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: var(--space-1) var(--space-2);
+    border: var(--border);
+    border-radius: var(--radius);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+</style>

@@ -11,6 +11,7 @@ const projects = defineCollection({
     technologies: z.array(z.string().trim().min(1)).min(1),
     status: z.enum(['Em desenvolvimento', 'Concluído', 'Arquivado']),
     featured: z.boolean().default(false),
+    repository: z.url({ protocol: /^https$/, hostname: /^github\.com$/ }).optional(),
     links: z.array(z.object({
       label: z.string().trim().min(1),
       url: z.url({ protocol: /^https$/ }),
