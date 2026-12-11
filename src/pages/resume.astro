@@ -4,7 +4,10 @@ import ExperienceList from '../components/ExperienceList.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import { certificatesRepository, courses, professionalExperience, programmingLanguages, scientificExperience, skillGroups, spokenLanguages } from '../content/career';
 import { profile } from '../content/profile';
+import { getProjects } from '../content/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const featuredProjects = (await getProjects()).filter(({ data }) => data.featured);
 ---
 
 <BaseLayout title={`Currículo · ${profile.name}`} description="Currículo em HTML de Luciano J. R. B. Júnior, com formação acadêmica e experiência em computação científica.">
@@ -43,6 +46,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </section>
         <section class="content-section" aria-labelledby="resume-projects">
           <h2 id="resume-projects">Projetos</h2>
+          {featuredProjects.length > 0 && (
+            <ul class="link-list resume-projects">
+              {featuredProjects.map(({ id, data }) => <li><a class="text-action" href={`/projects/${id}/`}>{data.title}</a></li>)}
+            </ul>
+          )}
           <a class="text-action" href="/projects/">Consultar catálogo de projetos</a>
         </section>
       </div>
@@ -121,6 +129,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin: 0;
     color: var(--color-muted);
     font-size: var(--text-small);
+  }
+
+  .resume-projects {
+    gap: 0 var(--space-4);
   }
 
   .print-action {

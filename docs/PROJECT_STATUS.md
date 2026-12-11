@@ -1,14 +1,14 @@
 # Estado do projeto
 
-## Fase 3B — Professional Profile Implementation
+## Fase 3C — Project Case Studies
 
-**Atualizado em 11/12/2026.** Versão `0.1.0`, com o MVP, a revisão da Fase 2B e a Fase 3B concluída, incluindo as três fotografias e os dois currículos aprovados. A branch principal do [repositório público oficial](https://github.com/lucianofisica/personal-portfolio) é `main`. A política de versionamento está em [AGENTS.md](../AGENTS.md#versionamento).
+**Atualizado em 11/12/2026.** Versão `0.1.0`, com perfil profissional, materiais aprovados e cinco estudos de caso. A branch principal do [repositório público oficial](https://github.com/lucianofisica/personal-portfolio) é `main`. A política de versionamento está em [AGENTS.md](../AGENTS.md#versionamento).
 
 ## Implementado
 
 - Astro `7.4.14` com `output: 'static'` e TypeScript `6.0.3` com o preset `strict`.
 - Home, Sobre mim, catálogo e detalhe de projetos, Currículo, Contato, Links e 404 personalizada. O layout comum define `lang="pt-BR"`, metadados de compartilhamento, URLs canônicas nas páginas indexáveis e indicação da página atual. A versão em inglês fica para a Fase 6.
-- A Home destaca o Personal Portfolio, primeiro estudo de caso da Content Collection. O build valida o frontmatter em `src/content.config.ts` e gera uma rota por entrada Markdown. O perfil e os links profissionais ficam em `src/content/profile.ts`. Consulte o [guia de conteúdo](CONTENT_GUIDELINES.md).
+- A Home e o currículo HTML destacam Tio Lu PhD, Orion MMGD e Supermarket App. O catálogo também apresenta Planilhas Automatizadas e Personal Portfolio. O build valida o frontmatter em `src/content.config.ts` e gera uma rota por entrada Markdown. O perfil e os links profissionais ficam em `src/content/profile.ts`. Consulte o [guia de conteúdo](CONTENT_GUIDELINES.md).
 - A Fase 2B reposiciona o conteúdo da Home, explicita a graduação em Engenharia de Software em andamento com previsão de julho de 2027 e organiza as áreas de atuação e interesse. O catálogo usa grade, estado vazio e links opcionais de repositório. O estudo de caso, o perfil e o currículo receberam ajustes de leitura e hierarquia.
 - A Fase 3B acrescenta formação detalhada, cinco experiências profissionais, três experiências científicas, competências por contexto, idiomas e cinco cursos ao perfil. O currículo HTML oferece impressão nativa com CSS para A4. Contato e Central de links exibem o e-mail autorizado, com os perfis profissionais e acadêmicos organizados por grupo. `src/content/career.ts` complementa os dados de identidade e formação em `src/content/profile.ts`.
 - O [Design System](DESIGN_SYSTEM.md) preserva os temas Sistema, Claro e Escuro. A navegação usa quebra de linha em telas estreitas, e a preferência de tema continua válida ao mudar de página.
@@ -75,8 +75,16 @@ A Fase 1B preservou o manifesto e o lockfile. A Home usa um favicon PNG próprio
 
 Na finalização da Fase 3B, uma nova consulta com `npm audit` reportou os mesmos quatro alertas moderados e nenhum alto ou crítico. As dependências e o lockfile foram preservados.
 
+## Validação da Fase 3C
+
+- `npm.cmd run check` verificou 22 arquivos sem diagnósticos. O build padrão de `npm.cmd run build` gerou 12 páginas estáticas, incluindo os cinco estudos de caso e a 404.
+- Desenvolvimento e prévia passaram por 12 rotas, 72 combinações de rota e largura e 26 destinos internos por ambiente. A matriz usou 320, 375, 768, 1024, 1440 e 1920 px, sem rolagem horizontal detectada. Foram verificados teclado, três temas com persistência, fotografias e os dois downloads. A impressão do currículo HTML permaneceu em três páginas A4.
+- A ordem editorial e os destaques são definidos em metadados e independem dos títulos provisórios. A revisão conferiu as categorias, os estados, a coautoria do Orion e a distinção entre resultados históricos e trabalho planejado. Os repositórios foram confirmados como públicos. Para o Supermarket App, a confirmação veio de uma consulta anônima à API do GitHub após a consulta pela ferramenta de navegação não abrir o endereço.
+- A contagem histórica de registros do Orion foi omitida, pois a análise integral depende de um conjunto de dados externo. Os testes e o benchmark dos projetos externos aparecem como registros informados, sem reexecução nesta fase.
+- Foram produzidas 14 capturas da Home, do catálogo e dos cinco estudos de caso, em desktop Claro e celular Escuro, em `.astro/phase-3c/screenshots/`. A revisão do build confirmou a integridade dos PDFs e dos materiais aprovados, sem documentos originais, configurações privadas ou arquivos temporários. Manifesto e lockfile foram preservados.
+
 ## Pendências
 
 - Confirmar a ativação e a data de vencimento no painel do Registro.br.
 - Acompanhar os alertas moderados de dependências e manter a revisão de privacidade prevista para a publicação do site.
-- Aguardar autorização antes de iniciar a Fase 3C. A produção científica detalhada permanece na Fase 4.
+- A definição das quatro marcas provisórias permanece em avaliação. A Fase 4 e a produção científica detalhada aguardam autorização.

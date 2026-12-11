@@ -30,7 +30,7 @@ O portfólio usa uma composição editorial. A Home prioriza o nome, a apresenta
 - `BaseLayout` define idioma, metadados, favicon, atalho de teclado para o conteúdo, cabeçalho e rodapé. Use `title`, `description` e o slot para o conteúdo.
 - `Header` inclui o monograma e rotas reais com `aria-current`. O seletor de tema segue os links na ordem visual e de teclado. Flexbox organiza o desktop, e em telas estreitas os links quebram linha e o seletor fica embaixo. O monograma usa Grid para centralizar as iniciais.
 - `ThemeSwitcher` é um `<select>` com rótulo visível e opções Sistema, Claro e Escuro. Um script no início do documento lê a preferência antes da pintura. O seletor aplica mudanças imediatamente e grava a opção no `localStorage`.
-- `ProjectSummary` usa a mesma hierarquia na Home e no catálogo. Categoria e status ficam acima do título, tecnologias aparecem como uma lista e ações identificam seus destinos. Os estudos de caso têm largura de leitura limitada e estilos para Markdown, imagens, tabelas e blocos de código.
+- `ProjectSummary` usa a mesma hierarquia na Home e no catálogo. Categoria e status ficam acima do título, até quatro tecnologias aparecem no card e as ações identificam seus destinos. A grade acomoda três cards por linha quando há espaço. Os estudos de caso têm largura de leitura limitada e apresentam a lista completa de tecnologias, com estilos para Markdown, imagens, tabelas e blocos de código.
 - Em Sistema, `color-scheme: light dark` deixa o navegador acompanhar a preferência do sistema sem um ouvinte JavaScript. `light-dark()` resolve as cores correspondentes. Com scripts desativados, o CSS continua seguindo o sistema. Com armazenamento bloqueado, o seletor funciona na página atual.
 
 ## Responsividade e acessibilidade

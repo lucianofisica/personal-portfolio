@@ -18,19 +18,23 @@ O currículo HTML em `/resume/` usa os dados do perfil e de carreira e oferece i
 
 1. Crie um arquivo `.md` em `src/content/projects/`. Use um nome único, em minúsculas, com hífens e sem acentos, como `analise-numerica.md`. O nome gera o endereço `/projects/analise-numerica/`. Preserve o nome após publicar a URL.
 2. Preencha o frontmatter, o bloco YAML entre as duas linhas `---`. Use o estudo [Personal Portfolio](../src/content/projects/personal-portfolio.md) como referência.
-3. Escreva o corpo em Markdown. Comece as seções com `##`, pois o layout já define o título principal. Inclua apenas as seções para as quais há conteúdo verificado.
+3. Escreva o corpo em Markdown. Comece as seções com `##`, pois o layout já define o título principal. Apresente objetivo e autoria quando confirmada, depois decisões técnicas, evidências, limitações e próximos passos. Identifique funcionalidades implementadas e planejadas. Qualifique métricas com o ciclo ou cenário medido e omita números sem origem verificável.
 4. Execute `npm.cmd run check` e `npm.cmd run build`. Confira o catálogo, o estudo de caso e a Home se o projeto estiver em destaque.
 
 | Campo | Requisito |
 | --- | --- |
-| `title`, `description`, `category` | Textos obrigatórios. A descrição aparece no catálogo e nos metadados. |
-| `technologies` | Lista obrigatória com pelo menos uma tecnologia usada. |
-| `status` | `Em desenvolvimento`, `Concluído` ou `Arquivado`. |
-| `featured` | Opcional. Use `true` para destacar na Home. |
-| `repository` | URL HTTPS opcional do repositório oficial no GitHub. Aparece no catálogo e no estudo de caso. |
+| `title`, `description`, `category` | Textos obrigatórios. A descrição aparece no catálogo e nos metadados. Use `category` para a área principal e `secondaryCategory` para complementar no estudo. |
+| `subtitle` | Texto opcional exibido na página individual. |
+| `technologies` | Liste as tecnologias usadas, com as quatro principais primeiro. O card mostra até quatro e a página individual mostra a lista completa. |
+| `status` | Use um estado de `src/content.config.ts`, como `Em desenvolvimento`, `Protótipo funcional` ou `MVP técnico experimental`. |
+| `order` | Inteiro positivo opcional. Menores valores vêm primeiro. Empates usam o slug e entradas sem ordem ficam no fim. |
+| `featured` | Opcional. Use `true` para incluir o projeto nos destaques da Home e na lista do currículo HTML. Ambos seguem `order`. |
+| `repository` | URL HTTPS opcional do repositório oficial no GitHub. Confirme que o acesso é público antes de registrar o endereço. |
 | `links` | Lista opcional de objetos com `label` e `url` HTTPS para demonstrações, documentação e repositórios autorizados. |
 
 A Content Collection valida os metadados no build. O catálogo lê a coleção, e `getStaticPaths()` gera automaticamente a página de cada entrada.
+
+Ao adotar uma nova marca, edite `title` e, se necessário, `subtitle` e `description`. Preserve o nome do arquivo Markdown, que define o slug, e atualize `repository` apenas se o endereço oficial mudar. O título provisório, o slug e o repositório são independentes.
 
 ## Imagens e arquivos
 

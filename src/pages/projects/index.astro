@@ -1,11 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import ProjectSummary from '../../components/ProjectSummary.astro';
 import { profile } from '../../content/profile';
+import { getProjects } from '../../content/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const projects = (await getCollection('projects'))
-  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const projects = await getProjects();
 ---
 
 <BaseLayout title={`Projetos · ${profile.name}`} description="Catálogo de projetos e estudos de caso de Luciano J. R. B. Júnior.">

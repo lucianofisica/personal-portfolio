@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, category, technologies, status, repository, links } = project.data;
+const { title, subtitle, description, category, secondaryCategory, technologies, status, repository, links } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -26,9 +26,13 @@ const { Content } = await render(project);
     <header class="project-heading">
       <a class="text-action project-back" href="/projects/"><span aria-hidden="true">←</span> Todos os projetos</a>
       <h1 class="page-title">{title}</h1>
+      {subtitle && <p class="project-subtitle">{subtitle}</p>}
       <p class="lede">{description}</p>
       <dl class="project-facts">
-        <div><dt>Categoria</dt><dd>{category}</dd></div>
+        <div>
+          <dt>Categoria</dt>
+          <dd>{category}{secondaryCategory && <span class="secondary-category">{secondaryCategory}</span>}</dd>
+        </div>
         <div><dt>Status</dt><dd><span class="project-status">{status}</span></dd></div>
         <div><dt>Tecnologias</dt><dd><ProjectTechnologies technologies={technologies} /></dd></div>
       </dl>
@@ -51,6 +55,17 @@ const { Content } = await render(project);
 <style>
   .project-back {
     margin-block-end: var(--space-3);
+  }
+
+  .project-subtitle {
+    margin: 0 0 var(--space-2);
+    font-weight: 650;
+  }
+
+  .secondary-category {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-small);
   }
 
   .project-facts {

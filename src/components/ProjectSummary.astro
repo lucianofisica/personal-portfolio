@@ -18,7 +18,7 @@ const { title, description, category, technologies, status, repository } = proje
   </div>
   <Heading>{title}</Heading>
   <p>{description}</p>
-  <ProjectTechnologies technologies={technologies} />
+  <ProjectTechnologies technologies={technologies.slice(0, 4)} />
   <ul class="link-list">
     <li>
       <a class="outline-link" href={`/projects/${project.id}/`} aria-label={`Ver estudo de caso: ${title}`}>Ver estudo de caso</a>
@@ -31,8 +31,8 @@ const { title, description, category, technologies, status, repository } = proje
 
 <style>
   .project-summary {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-3);
     max-inline-size: 36rem;
     padding: clamp(var(--space-4), 4vw, var(--space-6));
@@ -63,6 +63,6 @@ const { title, description, category, technologies, status, repository } = proje
   }
 
   .link-list {
-    margin-block-start: var(--space-1);
+    margin-block-start: auto;
   }
 </style>

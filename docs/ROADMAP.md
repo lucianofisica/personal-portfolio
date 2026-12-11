@@ -11,7 +11,7 @@ Ordem aprovada pela Atualização de Arquitetura 001, com estratégia de produç
 | 2B — MVP Review & UI Refinement | Revisão da renderização dos projetos, hierarquia visual, catálogo e consistência entre páginas. |
 | 3A — Professional Content Planning | Organizar e revisar informações, documentos e ativos profissionais que poderão ser publicados. |
 | 3B — Professional Profile Implementation | Concluída. Perfil, trajetória, fotografias aprovadas, currículo HTML e duas versões em PDF. |
-| 3C — Project Case Studies | Consolidar os cinco estudos de caso iniciais com as Content Collections existentes. |
+| 3C — Project Case Studies | Cinco estudos de caso, três destaques e acesso aos projetos pelo currículo HTML. |
 | 4 — Academic Profile | Pesquisa, publicações, tese, dissertação e perfis acadêmicos. |
 | 5 — Interactive Portfolio | Filtros, gráficos e integração automatizada com a API do GitHub conforme as necessidades. |
 | 6 — Internationalization | Versões em inglês e navegação entre equivalentes, preservando as URLs em português. |
@@ -20,4 +20,4 @@ Ordem aprovada pela Atualização de Arquitetura 001, com estratégia de produç
 | 9 — Computational Lab | Primeiro experimento interativo com explicação, validação numérica e avaliação de desempenho. |
 | Evolução contínua | Novos conteúdos, experimentos e ajustes de qualidade. |
 
-Os cinco estudos de caso iniciais da Fase 3C são Personal Portfolio, Tio Lu PhD, Planilhas Automatizadas, Supermarket App e OrionProjetoEstudo-MMGD. O Personal Portfolio já está no catálogo. Os outros quatro dependem de cadastro editorial na Fase 3C.
+O catálogo reúne Tio Lu PhD, Orion MMGD, Supermarket App, Planilhas Automatizadas e Personal Portfolio. Os quatro primeiros títulos são provisórios. A Fase 4 aguarda autorização.

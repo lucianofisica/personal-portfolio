@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import portrait from '../assets/profile/profile.webp';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import ProjectSummary from '../components/ProjectSummary.astro';
 import { profile } from '../content/profile';
+import { getProjects } from '../content/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const featuredProjects = (await getCollection('projects', ({ data }) => data.featured))
-  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const featuredProjects = (await getProjects()).filter(({ data }) => data.featured);
 ---
 
 <BaseLayout title={`${profile.name} · Portfólio`} description={profile.introduction}>

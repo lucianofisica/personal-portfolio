@@ -1,41 +1,40 @@
 ---
 title: Personal Portfolio
-description: Portfólio profissional e acadêmico desenvolvido com Astro para reunir projetos, trajetória e produção científica em um site estático.
+description: Portfólio estático em Astro que reúne trajetória científica, currículo, perfis profissionais e estudos de caso técnicos.
 category: Engenharia de Software
 technologies:
   - Astro
   - TypeScript
-  - CSS
+  - CSS nativo
   - Markdown
+  - Content Collections
+  - Git e GitHub
 status: Em desenvolvimento
-featured: true
+order: 5
 repository: https://github.com/lucianofisica/personal-portfolio
 ---
 
-## Motivação e objetivos
+## Contexto e autoria
 
-O projeto surgiu da necessidade de reunir em um só lugar uma trajetória em Física e Computação Científica, os estudos em Engenharia de Software e projetos relacionados a Dados. O próprio desenvolvimento do site serve para praticar modelagem de conteúdo, acessibilidade e validação de entregas.
+Luciano Júnior criou o portfólio para reunir uma trajetória em Física e Computação Científica, formação em Engenharia de Software e projetos de dados e automação. Ele define o escopo, documenta decisões e valida entregas. A IA auxilia no desenvolvimento, na revisão e na documentação.
 
-## Requisitos do MVP
+## Implementado
 
-- Interface responsiva em português do Brasil, com navegação por teclado e temas Claro, Escuro e Sistema.
-- Home, trajetória, catálogo, estudos de caso, currículo em HTML e canais profissionais de contato.
-- Cadastro de novos projetos a partir de arquivos de conteúdo.
+- Perfil profissional, narrativa pessoal, três fotografias aprovadas, experiências profissionais e científicas, formação e perfis acadêmicos e profissionais.
+- Currículo em HTML, impressão em A4 e downloads das versões compacta e completa aprovadas. A página Contato e a Central de links concentram os canais de comunicação.
+- Catálogo com cinco estudos de caso e três projetos em destaque. O conteúdo fica em Markdown, e a Astro Content Collection valida metadados como título, categoria, ordem e status.
+- Navegação responsiva com HTML semântico, foco visível e temas Claro, Escuro e Sistema. A preferência de tema fica no navegador. O Design System aplica tokens de cor, tipografia e espaçamento aos componentes compartilhados.
 
-## Arquitetura e implementação
+## Arquitetura e decisões
 
-Astro gera as páginas no build. TypeScript com modo estrito verifica os contratos dos componentes. Os estudos de caso ficam em Markdown, com metadados validados por uma coleção de conteúdo. Cada entrada gera uma página individual, identificada pelo nome do arquivo. O site usa HTML semântico e CSS nativo.
+Astro gera as páginas no build e TypeScript em modo estrito verifica os contratos entre os componentes. Cada estudo de caso tem uma URL derivada do nome do arquivo. Título, posição editorial e repositório podem mudar nos metadados sem alterar a rota. A Home, o catálogo e o currículo consultam a mesma coleção.
 
-O Design System define cores, tipografia, espaçamentos e foco por meio de tokens. O layout flexível atende a telas estreitas e largas. O seletor de tema salva a escolha no navegador, e o modo Sistema acompanha a preferência do dispositivo.
+O build usa CSS nativo e gera variantes responsivas das fotografias. A arquitetura é estática e o catálogo usa conteúdo local, por isso sua renderização independe de uma consulta externa ao GitHub.
 
-## Processo de desenvolvimento
+## Evidências de validação
 
-Luciano define o escopo, fornece o conteúdo e valida as entregas. O ChatGPT auxilia na análise técnica e o Codex implementa, testa e documenta as mudanças. As decisões e os resultados são registrados a cada fase.
-
-## Verificações
-
-A fundação passou pela checagem de tipos e pelo build. O Design System foi inspecionado no Edge nas larguras de 320, 375, 768, 1024, 1440 e 1920 px, com verificação de foco pelo teclado, persistência dos temas e adaptação ao modo Sistema.
+Na finalização da Fase 3B, a checagem de tipos e o build passaram. Foram verificadas 48 combinações de rota e largura de 320 a 1920 px, a navegação por teclado, os três temas, o download dos dois PDFs e a impressão em A4. As verificações e decisões de cada fase ficam na documentação de engenharia do repositório.
 
 ## Limitações e próximos passos
 
-O catálogo começa com este estudo de caso e o currículo contém as informações já confirmadas. As próximas etapas ampliam o perfil profissional e acadêmico e acrescentam recursos de interatividade. A internacionalização, a hospedagem e o pipeline de CI/CD fazem parte do planejamento.
+O código está no GitHub e o domínio oficial definido é `lucianojrbjunior.dev.br`. A publicação do site, incluindo Cloudflare, DNS, HTTPS em produção e CI/CD, está planejada. A página acadêmica, integração com a API do GitHub, dashboards, internacionalização, blog, laboratório computacional e simulações interativas são etapas futuras.
