@@ -25,6 +25,8 @@ Se um servidor de desenvolvimento aberto antes da configuração da coleção mo
 
 O MVP inclui Home, Sobre mim, Projetos, primeiro estudo de caso, Currículo, Contato e Links profissionais, com temas Sistema, Claro e Escuro. Consulte o [guia de conteúdo](docs/CONTENT_GUIDELINES.md) para editar o perfil ou adicionar projetos. O endereço padrão de desenvolvimento é `http://localhost:4321`.
 
+Na página `/resume/`, o currículo HTML oferece impressão em A4 e downloads em PDF. A versão compacta é voltada a tecnologia e dados. A completa reúne a trajetória profissional, acadêmica, científica e docente.
+
 A URL oficial do domínio registrado está em `astro.config.mjs`. O desenvolvimento e a prévia servem os arquivos localmente e independem do domínio, do DNS e da Cloudflare.
 
 Consulte o [contexto e a estratégia de publicação](docs/PROJECT_CONTEXT.md), o [Design System](docs/DESIGN_SYSTEM.md), o [estado atual](docs/PROJECT_STATUS.md) e o [roadmap](docs/ROADMAP.md).

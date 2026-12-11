@@ -13,55 +13,71 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="resume-name">{profile.fullName}</p>
     <p class="resume-contact">{profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
     <p class="lede">{profile.resumeSummary}</p>
-    <button class="outline-link print-action" type="button" hidden>Imprimir ou salvar como PDF</button>
-    <div class="prose">
-      <section class="content-section" aria-labelledby="resume-professional">
-        <h2 id="resume-professional">Experiência profissional</h2>
-        <ExperienceList entries={professionalExperience} />
-      </section>
-      <section class="content-section" aria-labelledby="resume-scientific">
-        <h2 id="resume-scientific">Experiência científica</h2>
-        <ExperienceList entries={scientificExperience} />
-      </section>
-      <section class="content-section" aria-labelledby="resume-education">
-        <h2 id="resume-education">Formação acadêmica</h2>
-        <EducationList />
-      </section>
-      <section class="content-section" aria-labelledby="resume-skills">
-        <h2 id="resume-skills">Competências técnicas</h2>
-        <h3>Linguagens de programação</h3>
-        <p>Níveis declarados no currículo.</p>
-        <ul class="programming-list">
-          {programmingLanguages.map(({ name, level }) => <li><strong>{name}</strong> · {level}</li>)}
-        </ul>
-        <dl>
-          {skillGroups.map(({ title, details }) => <div><dt>{title}</dt><dd>{details}</dd></div>)}
-        </dl>
-      </section>
-      <section class="content-section" aria-labelledby="resume-courses">
-        <h2 id="resume-courses">Cursos e certificações</h2>
-        <ul class="course-list">
-          {courses.map(({ title, institution, year, hours, note }) => (
-            <li><strong>{title}</strong><p>{institution} · {year} · {hours} h</p>{note && <p>{note}</p>}</li>
-          ))}
-        </ul>
-        <a class="text-action" href={certificatesRepository}>Repositório de certificados <span aria-hidden="true">↗</span></a>
-      </section>
-      <section class="content-section" aria-labelledby="resume-languages">
-        <h2 id="resume-languages">Idiomas</h2>
-        <dl>
-          {spokenLanguages.map(({ name, details }) => <div><dt>{name}</dt><dd>{details}</dd></div>)}
-        </dl>
-      </section>
-      <section class="content-section" aria-labelledby="resume-profiles">
-        <h2 id="resume-profiles">Perfis profissionais</h2>
-        <ProfileLinks />
-        <a class="text-action" href="/links/#academic-profiles">Ver perfis acadêmicos</a>
-      </section>
-      <section class="content-section" aria-labelledby="resume-projects">
-        <h2 id="resume-projects">Projetos</h2>
-        <a class="text-action" href="/projects/">Consultar catálogo de projetos</a>
-      </section>
+    <section class="resume-formats prose" aria-labelledby="resume-formats">
+      <h2 id="resume-formats">Downloads e impressão</h2>
+      <ul class="link-list resume-downloads">
+        <li>
+          <a class="text-action" href="/resume/luciano-junior-resume-compact-pt-br.pdf" download>Baixar currículo compacto (PDF)</a>
+          <p>Para oportunidades em tecnologia e dados.</p>
+        </li>
+        <li>
+          <a class="text-action" href="/resume/luciano-junior-resume-full-pt-br.pdf" download>Baixar currículo completo (PDF)</a>
+          <p>Trajetória profissional, acadêmica, científica e docente.</p>
+        </li>
+      </ul>
+      <button class="outline-link print-action" type="button" hidden>Imprimir currículo online</button>
+    </section>
+    <div class="resume-columns">
+      <div class="prose">
+        <section class="content-section" aria-labelledby="resume-professional">
+          <h2 id="resume-professional">Experiência profissional</h2>
+          <ExperienceList entries={professionalExperience} />
+        </section>
+        <section class="content-section" aria-labelledby="resume-scientific">
+          <h2 id="resume-scientific">Experiência científica</h2>
+          <ExperienceList entries={scientificExperience} />
+        </section>
+        <section class="content-section" aria-labelledby="resume-education">
+          <h2 id="resume-education">Formação acadêmica</h2>
+          <EducationList />
+        </section>
+        <section class="content-section" aria-labelledby="resume-projects">
+          <h2 id="resume-projects">Projetos</h2>
+          <a class="text-action" href="/projects/">Consultar catálogo de projetos</a>
+        </section>
+      </div>
+      <div class="prose">
+        <section class="content-section" aria-labelledby="resume-skills">
+          <h2 id="resume-skills">Competências técnicas</h2>
+          <h3>Linguagens de programação</h3>
+          <ul class="programming-list">
+            {programmingLanguages.map(({ name, level }) => <li><strong>{name}</strong> · {level}</li>)}
+          </ul>
+          <dl>
+            {skillGroups.map(({ title, details }) => <div><dt>{title}</dt><dd>{details}</dd></div>)}
+          </dl>
+        </section>
+        <section class="content-section" aria-labelledby="resume-courses">
+          <h2 id="resume-courses">Cursos e certificações</h2>
+          <ul class="course-list">
+            {courses.map(({ title, institution, year, hours, note }) => (
+              <li><strong>{title}</strong><p>{institution} · {year} · {hours} h</p>{note && <p>{note}</p>}</li>
+            ))}
+          </ul>
+          <a class="text-action" href={certificatesRepository}>Repositório de certificados <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="content-section" aria-labelledby="resume-languages">
+          <h2 id="resume-languages">Idiomas</h2>
+          <dl>
+            {spokenLanguages.map(({ name, details }) => <div><dt>{name}</dt><dd>{details}</dd></div>)}
+          </dl>
+        </section>
+        <section class="content-section" aria-labelledby="resume-profiles">
+          <h2 id="resume-profiles">Perfis profissionais</h2>
+          <ProfileLinks />
+          <a class="text-action" href="/links/#academic-profiles">Ver perfis acadêmicos</a>
+        </section>
+      </div>
     </div>
   </div>
 </BaseLayout>
@@ -86,6 +102,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-block: 0 var(--space-4);
     color: var(--color-muted);
     overflow-wrap: anywhere;
+  }
+
+  .resume-formats {
+    max-inline-size: none;
+  }
+
+  .resume-formats h2 {
+    margin-block-start: 0;
+  }
+
+  .resume-downloads {
+    gap: var(--space-3) var(--space-8);
+    margin-block-end: var(--space-4);
+  }
+
+  .resume-downloads p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-small);
   }
 
   .print-action {
@@ -123,13 +158,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--color-muted);
   }
 
+  @media screen and (min-width: 60rem) {
+    .resume-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: clamp(var(--space-6), 4vw, 3rem);
+    }
+  }
+
   @media print {
     @page {
       size: A4;
       margin: 13mm 16mm;
     }
 
-    :global(.site-header), :global(.site-footer), :global(.skip-link), .print-action {
+    :global(.site-header), :global(.site-footer), :global(.skip-link), .resume-formats {
       display: none;
     }
 

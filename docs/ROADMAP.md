@@ -10,7 +10,7 @@ Ordem aprovada pela Atualização de Arquitetura 001, com estratégia de produç
 | 2 — Core Portfolio / MVP | Home, About, Projects, detalhe de projeto, Resume, Contact e Links em português. |
 | 2B — MVP Review & UI Refinement | Revisão da renderização dos projetos, hierarquia visual, catálogo e consistência entre páginas. |
 | 3A — Professional Content Planning | Organizar e revisar informações, documentos e ativos profissionais que poderão ser publicados. |
-| 3B — Professional Profile Implementation | Implementar o perfil com experiências, formação, competências e materiais aprovados. |
+| 3B — Professional Profile Implementation | Concluída. Perfil, trajetória, fotografias aprovadas, currículo HTML e duas versões em PDF. |
 | 3C — Project Case Studies | Consolidar os cinco estudos de caso iniciais com as Content Collections existentes. |
 | 4 — Academic Profile | Pesquisa, publicações, tese, dissertação e perfis acadêmicos. |
 | 5 — Interactive Portfolio | Filtros, gráficos e integração automatizada com a API do GitHub conforme as necessidades. |

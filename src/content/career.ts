@@ -22,17 +22,17 @@ export const professionalExperience = [
   },
   {
     role: 'Professor de Física',
-    organization: 'Colégio Intensivo',
-    location: 'Maceió, AL',
-    period: 'Julho de 2026 – atual',
-    activities: ['Ensino de Física no Ensino Médio, preparação para o ENEM, planejamento de aulas e resolução de problemas.'],
-  },
-  {
-    role: 'Professor de Física',
     organization: 'Colégio Anchieta',
     location: 'Maceió, AL',
     period: 'Maio de 2025 – atual',
     activities: ['Ensino de Física no Ensino Médio, planejamento de aulas e desenvolvimento de atividades e avaliações.'],
+  },
+  {
+    role: 'Professor de Física',
+    organization: 'Colégio Intensivo',
+    location: 'Maceió, AL',
+    period: 'Julho a dezembro de 2026',
+    activities: ['Ensino de Física no Ensino Médio, preparação para o ENEM, planejamento de aulas e resolução de problemas.'],
   },
   {
     role: 'Estágio em Docência',
@@ -79,9 +79,9 @@ export const programmingLanguages = [
 export const skillGroups = [
   { title: 'Computação científica', details: 'Modelagem matemática, equações diferenciais, dinâmica não linear, Runge-Kutta, Verlet, simulação, análise quantitativa e validação de resultados. Visualização com Gnuplot e Grace.' },
   { title: 'Dados e estatística', details: 'Pandas, análise exploratória, estatística, limpeza, preparação, qualidade e validação de dados, além de automação de processos.' },
-  { title: 'Bancos de dados em projetos', details: 'SQLite, PostgreSQL, SQL e SQLAlchemy.' },
-  { title: 'Desenvolvimento de software em projetos', details: 'FastAPI, Astro, HTML, CSS, JavaScript, TypeScript, Git e GitHub, com documentação técnica e testes automatizados.' },
-  { title: 'Infraestrutura em projetos', details: 'Docker, Docker Compose e MinIO.' },
+  { title: 'Bancos de dados', details: 'Uso de SQLite, PostgreSQL, SQL e SQLAlchemy em projetos.' },
+  { title: 'Desenvolvimento de software', details: 'Projetos com FastAPI, Astro, HTML, CSS, JavaScript, TypeScript, Git e GitHub, com documentação técnica e testes automatizados.' },
+  { title: 'Infraestrutura e ferramentas', details: 'Uso de Docker, Docker Compose e MinIO em projetos.' },
   { title: 'Conhecimentos em desenvolvimento', details: 'Machine Learning, Engenharia de Dados, Power BI, Inteligência Artificial, arquitetura de software e computação de alto desempenho.' },
 ];
 

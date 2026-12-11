@@ -6,16 +6,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title={`Contato · ${profile.name}`} description="Canais profissionais de contato e colaboração com Luciano J. R. B. Júnior.">
   <div class="container page">
-    <h1 class="page-title">Contato</h1>
-    <p class="lede">Para conversar sobre oportunidades profissionais, projetos ou colaborações acadêmicas, escreva por e-mail.</p>
-    <div class="prose">
-      <a class="text-action" href={`mailto:${profile.email}`}>{profile.email}</a>
-      <p>{profile.location}</p>
-      <section class="content-section" aria-labelledby="contact-profiles">
+    <h1 class="page-title">Vamos conversar?</h1>
+    <p class="lede">Estou aberto a oportunidades profissionais, projetos de tecnologia e colaborações científicas.</p>
+    <div class="contact-channels">
+      <section class="contact-panel prose" aria-labelledby="contact-email">
+        <h2 id="contact-email">E-mail</h2>
+        <a class="text-action" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <p>{profile.location}</p>
+      </section>
+      <section class="contact-panel prose" aria-labelledby="contact-profiles">
         <h2 id="contact-profiles">Perfis profissionais</h2>
-        <ProfileLinks />
-        <a class="text-action" href="/links/#academic-profiles">Ver perfis acadêmicos</a>
+        <ProfileLinks quiet />
+        <a class="text-action" href="/links/">Abrir central de links</a>
       </section>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .contact-channels {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: 52rem;
+  }
+
+  .contact-panel {
+    padding: var(--space-6);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .contact-panel h2,
+  .contact-panel p {
+    margin-block: 0;
+  }
+
+  .contact-panel p {
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 45rem) {
+    .contact-channels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

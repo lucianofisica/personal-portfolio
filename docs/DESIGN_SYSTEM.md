@@ -2,7 +2,7 @@
 
 ## Conceito visual
 
-O portfólio usa uma composição editorial. Na Home, o nome pode ocupar a largura do contêiner, enquanto a apresentação mantém linhas mais curtas. Os blocos de interesse e o catálogo se distribuem em colunas conforme o espaço. Uma linha de acento e o monograma LJ identificam o site. A fonte do sistema evita downloads e acompanha as convenções da plataforma.
+O portfólio usa uma composição editorial. A Home prioriza o nome, a apresentação e os links, com um retrato secundário à direita a partir de `48rem` e abaixo da apresentação em telas estreitas. As fotos de Sobre mim acompanham os trechos de trajetória científica e interesses pessoais. As imagens usam bordas e raios dos tokens, dimensões intrínsecas e largura limitada pelo contexto. Os blocos de interesse e o catálogo se distribuem em colunas conforme o espaço. Uma linha de acento e o monograma LJ identificam o site. A fonte do sistema evita downloads e acompanha as convenções da plataforma.
 
 ## Paleta
 
@@ -28,7 +28,7 @@ O portfólio usa uma composição editorial. Na Home, o nome pode ocupar a largu
 ## Componentes e temas
 
 - `BaseLayout` define idioma, metadados, favicon, atalho de teclado para o conteúdo, cabeçalho e rodapé. Use `title`, `description` e o slot para o conteúdo.
-- `Header` inclui o monograma e rotas reais com `aria-current`. Flexbox organiza o cabeçalho no desktop. Em telas estreitas, Grid coloca a navegação em uma linha própria, e os links quebram linha conforme o espaço disponível. O monograma usa Grid para centralizar as iniciais.
+- `Header` inclui o monograma e rotas reais com `aria-current`. O seletor de tema segue os links na ordem visual e de teclado. Flexbox organiza o desktop, e em telas estreitas os links quebram linha e o seletor fica embaixo. O monograma usa Grid para centralizar as iniciais.
 - `ThemeSwitcher` é um `<select>` com rótulo visível e opções Sistema, Claro e Escuro. Um script no início do documento lê a preferência antes da pintura. O seletor aplica mudanças imediatamente e grava a opção no `localStorage`.
 - `ProjectSummary` usa a mesma hierarquia na Home e no catálogo. Categoria e status ficam acima do título, tecnologias aparecem como uma lista e ações identificam seus destinos. Os estudos de caso têm largura de leitura limitada e estilos para Markdown, imagens, tabelas e blocos de código.
 - Em Sistema, `color-scheme: light dark` deixa o navegador acompanhar a preferência do sistema sem um ouvinte JavaScript. `light-dark()` resolve as cores correspondentes. Com scripts desativados, o CSS continua seguindo o sistema. Com armazenamento bloqueado, o seletor funciona na página atual.
@@ -36,5 +36,7 @@ O portfólio usa uma composição editorial. Na Home, o nome pode ocupar a largu
 ## Responsividade e acessibilidade
 
 O contêiner, os espaços e o tamanho do título são fluidos. Preserve a leitura em 320, 375, 768, 1024, 1440 e 1920 px. Os links de ação e o seletor têm altura mínima de 44 px. Mantenha o foco visível, texto acessível para rótulos, hierarquia semântica de títulos e transições reduzidas quando o usuário pedir. A meta é WCAG 2.2 AA.
+
+Sobre mim pode associar texto e fotografia lado a lado a partir de `48rem`. O Currículo usa duas colunas a partir de `60rem` apenas em tela, com experiência e formação antes de competências, cursos, idiomas e perfis na ordem de leitura. A impressão usa uma coluna em A4 e omite a navegação e as ações de download e impressão. Contato distribui e-mail e perfis em dois blocos quando há espaço.
 
 Para adicionar uma página, crie sua rota em `src/pages/`, componha a partir de `BaseLayout`, use `.container` para alinhar o conteúdo e acrescente à navegação somente destinos funcionais. Revise teclado, contraste e legibilidade nos três modos.

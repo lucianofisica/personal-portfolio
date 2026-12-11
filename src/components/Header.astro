@@ -19,7 +19,6 @@ const navigation = [
 <header class="site-header">
   <div class="container header-row">
     <span class="monogram" aria-hidden="true">LJ</span>
-    <ThemeSwitcher storageKey={themeStorageKey} />
     <nav aria-label="Navegação principal">
       <ul class="navigation">
         {navigation.map(({ label, href }) => (
@@ -31,6 +30,7 @@ const navigation = [
         ))}
       </ul>
     </nav>
+    <ThemeSwitcher storageKey={themeStorageKey} />
   </div>
 </header>
 
@@ -61,7 +61,7 @@ const navigation = [
     letter-spacing: -0.06em;
   }
 
-  .header-row > :global(.theme-control) {
+  nav {
     margin-inline-start: auto;
   }
 
@@ -98,17 +98,13 @@ const navigation = [
       grid-template-columns: auto minmax(0, 1fr);
     }
 
-    nav {
-      grid-column: 1 / -1;
-    }
-
     .navigation {
-      gap: 0 var(--space-2);
+      justify-content: flex-end;
+      gap: 0 var(--space-1);
     }
 
     .header-row > :global(.theme-control) {
       grid-column: 2;
-      grid-row: 1;
       justify-self: end;
     }
   }

@@ -3,10 +3,11 @@ import { profile } from '../content/profile';
 
 interface Props {
   stacked?: boolean;
+  quiet?: boolean;
   group?: 'professional' | 'academic';
 }
 
-const { stacked = false, group = 'professional' } = Astro.props;
+const { stacked = false, quiet = false, group = 'professional' } = Astro.props;
 const academic = group === 'academic';
 const links = academic ? profile.academicLinks : profile.links;
 ---
@@ -14,7 +15,7 @@ const links = academic ? profile.academicLinks : profile.links;
 <ul class:list={['link-list', { stacked }]} aria-label={academic ? 'Perfis acadêmicos' : 'Perfis profissionais'}>
   {links.map(({ label, href }) => (
     <li>
-      <a class="outline-link" href={href}>{label} <span aria-hidden="true">↗</span></a>
+      <a class={quiet ? 'text-action' : 'outline-link'} href={href}>{label} <span aria-hidden="true">↗</span></a>
     </li>
   ))}
 </ul>

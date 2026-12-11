@@ -2,7 +2,7 @@
 
 ## Fase 3B — Professional Profile Implementation
 
-**Atualizado em 10/12/2026.** Versão `0.1.0`, com o MVP, a revisão da Fase 2B e a implementação do perfil profissional aprovado na Fase 3A. A branch principal do [repositório público oficial](https://github.com/lucianofisica/personal-portfolio) é `main`. A política de versionamento está em [AGENTS.md](../AGENTS.md#versionamento).
+**Atualizado em 11/12/2026.** Versão `0.1.0`, com o MVP, a revisão da Fase 2B e a Fase 3B concluída, incluindo as três fotografias e os dois currículos aprovados. A branch principal do [repositório público oficial](https://github.com/lucianofisica/personal-portfolio) é `main`. A política de versionamento está em [AGENTS.md](../AGENTS.md#versionamento).
 
 ## Implementado
 
@@ -42,6 +42,27 @@ Uma segunda instância de desenvolvimento sincronizou a coleção. Na comparaç�
 | Acessibilidade e console | Testados o foco visível, o atalho de conteúdo, o retorno da 404, a persistência de Claro e Escuro entre rotas e a mudança de esquema em Sistema. A Home também foi inspecionada com movimento reduzido emulado. O console da Home ficou sem mensagens após limpar e recarregar. |
 | Evidências locais | Capturas completas da Home, do catálogo mobile e do estudo de caso em `.astro/phase-2b/screenshots/`, diretório ignorado pelo Git. |
 
+## Complemento da Fase 3B
+
+- O vínculo de professor de Física no Colégio Intensivo aparece no currículo HTML e no PDF completo como encerrado em dezembro de 2026. Os vínculos ativos aparecem primeiro. A titulação em todas as apresentações é Doutor em Física, com Física Teórica e Computacional como área de pesquisa.
+- A Home usa o retrato profissional ao lado da apresentação em telas largas. Sobre mim inclui um registro do Advances in Computational and Theoretical Physics (ACTP) 2026 e uma foto tocando bateria em Além da ciência. O recorte do ACTP preserva o nome do evento e exclui o crachá e o retrato de outra pessoa presente no painel. As três cópias WebP foram verificadas quanto a EXIF, XMP, ICC e dados de localização. O Astro produz variantes responsivas.
+- Os currículos aprovados, em duas e três páginas, ficam em `public/resume/`. Ambos usam julho de 2027 e somente o e-mail autorizado. A revisão conferiu todas as páginas renderizadas, texto selecionável, metadados, ausência de anexos e cinco destinos de links por documento. O currículo HTML permanece disponível com impressão.
+- Os dois DOCX indicavam dezembro de 2027. Os originais também descrevem projetos técnicos e publicações que ainda não foram incorporados ao site. O FULL inclui atividades científicas e de organização de evento. O ZIP seleciona CombatIQ e ALLTS para destacar a experiência em tecnologia. Os PDFs de revisão omitem a contagem de registros da ANEEL, a versão do protótipo de planilhas e rótulos de estágio dos projetos até que possam ser confirmados. Mantêm os nomes provisórios e as descrições técnicas para revisão.
+
+### Revisão editorial final
+
+A Home separa a apresentação breve dos links secundários. Sobre mim substitui as listas duplicadas de formação, cargos, interesses e perfis por uma narrativa com quatro marcos, fotos e acesso a Currículo e Projetos. O Currículo mantém os detalhes e aproveita duas colunas em telas largas, com uma coluna em telas estreitas e na impressão. Contato concentra e-mail, localização e perfis profissionais. A Central de links continua como índice de perfis externos.
+
+- A verificação de tipos passou em 21 arquivos sem diagnósticos. O build isolado gerou oito páginas e 11 variantes de imagens. No Chrome, desenvolvimento e prévia passaram por 48 combinações de rota e largura por ambiente, em 320, 375, 768, 1024, 1440 e 1920 px, sem rolagem horizontal. Foram conferidos 16 destinos internos por ambiente, temas, persistência, foco, atalho de teclado e carregamento das fotos. O menor contraste medido nos textos de apresentação da Home foi 7,24:1 em Claro e 6,15:1 em Escuro. A exportação de teste do currículo HTML gerou três páginas A4 com texto selecionável. O build de revisão fica separado do `dist/` usual e não contém PDFs nem originais.
+
+### Atualização editorial 001
+
+A legenda apresenta o nome oficial do ACTP, a Home passa a usar Ciência e Engenharia de Dados e o perfil situa o início da programação científica e da modelagem em 2015, com C e Fortran na iniciação científica. Os dois PDFs receberam o marco de 2015 e a primeira menção ao ACTP foi expandida no PDF completo. Em desenvolvimento e na prévia isolada, foram validados Home, Sobre mim e Currículo, as seis larguras de referência na grade de interesses, os três temas e a associação entre cargos, períodos e atividades dos quatro vínculos confirmados.
+
+### Validação final com a configuração padrão
+
+`npm.cmd run check` verificou 21 arquivos sem diagnósticos e `npm.cmd run build` gerou oito páginas. Na prévia do Chrome, as oito rotas responderam nas seis larguras de referência, sem rolagem horizontal medida. Foram testados os três temas e sua persistência, o carregamento das fotos, o atalho de teclado, os dois downloads pelo teclado e a impressão do currículo HTML em três páginas A4. Os PDFs baixados são idênticos aos arquivos aprovados e contêm texto selecionável. O build contém apenas os materiais aprovados, sem originais, anexos, metadados privados nos ativos ou arquivos de preparação.
+
 ## Auditoria de dependências da Fase 1A
 
 O `npm audit` registrou quatro entradas moderadas na cadeia `astro` → `svgo` → `css-select` / `css-what`, sem alertas altos ou críticos. Três avisos foram atribuídos a `css-what`. As demais entradas representam a propagação pela cadeia de dependências.
@@ -52,9 +73,10 @@ O `npm audit` registrou quatro entradas moderadas na cadeia `astro` → `svgo` �
 
 A Fase 1B preservou o manifesto e o lockfile. A Home usa um favicon PNG próprio e não processa SVG de terceiros.
 
+Na finalização da Fase 3B, uma nova consulta com `npm audit` reportou os mesmos quatro alertas moderados e nenhum alto ou crítico. As dependências e o lockfile foram preservados.
+
 ## Pendências
 
 - Confirmar a ativação e a data de vencimento no painel do Registro.br.
-- Disponibilizar `20260812_104452.webp` e os originais FULL e ZIP por anexo ou caminho autorizado. A fotografia requer revisão de enquadramento, crachá e metadados. Os PDFs públicos revisados requerem aprovação específica.
-- Revisar os textos da Home, Sobre mim, Currículo e estudo de caso antes do deploy.
+- Acompanhar os alertas moderados de dependências e manter a revisão de privacidade prevista para a publicação do site.
 - Aguardar autorização antes de iniciar a Fase 3C. A produção científica detalhada permanece na Fase 4.

@@ -1,8 +1,7 @@
 ---
-import EducationList from '../components/EducationList.astro';
-import ExperienceList from '../components/ExperienceList.astro';
-import ProfileLinks from '../components/ProfileLinks.astro';
-import { professionalExperience } from '../content/career';
+import { Image } from 'astro:assets';
+import actp from '../assets/profile/actp-2026.webp';
+import drumming from '../assets/profile/drumming.webp';
 import { profile } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -11,36 +10,102 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="container page">
     <h1 class="page-title">Sobre mim</h1>
     <p class="lede">{profile.fullName} · {profile.location}</p>
-    <div class="prose">
-      <h2>Trajetória científica e tecnológica</h2>
-      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-      <section class="content-section" aria-labelledby="about-education">
-        <h2 id="about-education">Formação acadêmica</h2>
-        <EducationList />
-      </section>
-      <section class="content-section" aria-labelledby="about-experience">
-        <h2 id="about-experience">Experiência profissional</h2>
-        <p>Minha atuação reúne qualidade de dados, suporte de redes e ensino de Física, com vínculos em paralelo.</p>
-        <ExperienceList entries={professionalExperience} compact />
-        <a class="text-action" href="/resume/">Consultar currículo completo</a>
-      </section>
-      <section class="content-section" aria-labelledby="about-interests">
-        <h2 id="about-interests">Áreas de atuação e interesse</h2>
-        <ul>
-          {profile.interests.map(({ title }) => <li>{title}</li>)}
-        </ul>
-      </section>
-      <section class="content-section" aria-labelledby="about-profiles">
-        <h2 id="about-profiles">Perfis profissionais e acadêmicos</h2>
-        <ProfileLinks />
-        <div class="academic-links"><ProfileLinks group="academic" /></div>
-      </section>
-    </div>
+    <section class="story-layout" aria-labelledby="about-story">
+      <div class="prose">
+        <h2 id="about-story">Trajetória científica e tecnológica</h2>
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <figure class="story-photo">
+        <Image src={actp} alt="Luciano em frente ao painel da edição de 2026" widths={[320, 560, 840]} sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 35vw, (min-width: 34rem) 30rem, 90vw" loading="lazy" />
+        <figcaption>Advances in Computational and Theoretical Physics (ACTP) 2026, em Maceió, Alagoas.</figcaption>
+      </figure>
+    </section>
+    <section class="content-section prose" aria-labelledby="about-trajectory">
+      <h2 id="about-trajectory">Em perspectiva</h2>
+      <dl class="trajectory-list">
+        {profile.trajectory.map(({ period, milestone }) => (
+          <div><dt>{period}</dt><dd>{milestone}</dd></div>
+        ))}
+      </dl>
+      <ul class="link-list">
+        <li><a class="text-action" href="/resume/">Ver currículo</a></li>
+        <li><a class="text-action" href="/projects/">Explorar projetos</a></li>
+      </ul>
+    </section>
+    <section class="content-section story-layout" aria-labelledby="about-music">
+      <div class="prose">
+        <h2 id="about-music">Além da ciência</h2>
+        <p>Também gosto de música. Tocar bateria é uma das atividades que faço no tempo livre.</p>
+      </div>
+      <figure class="story-photo music-photo">
+        <Image src={drumming} alt="Luciano tocando bateria" widths={[320, 560, 720]} sizes="(min-width: 24rem) 19rem, 90vw" loading="lazy" />
+      </figure>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .academic-links {
-    margin-block-start: var(--space-3);
+  .story-layout {
+    display: grid;
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .story-layout h2 {
+    margin-block-start: 0;
+  }
+
+  .trajectory-list {
+    margin-block: var(--space-3);
+  }
+
+  .trajectory-list div {
+    padding-block: var(--space-2);
+    border-block-end: var(--border);
+  }
+
+  .trajectory-list dt {
+    color: var(--color-muted);
+    font-weight: 650;
+  }
+
+  .trajectory-list dd {
+    margin: 0;
+  }
+
+  .story-photo {
+    max-inline-size: 30rem;
+    margin: 0;
+  }
+
+  .music-photo {
+    max-inline-size: 19rem;
+  }
+
+  .story-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 48rem) {
+    .story-layout {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: clamp(var(--space-6), 4vw, 3rem);
+    }
+
+    .trajectory-list div {
+      display: grid;
+      grid-template-columns: 7.25rem minmax(0, 1fr);
+      gap: var(--space-3);
+    }
   }
 </style>
