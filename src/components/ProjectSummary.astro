@@ -8,10 +8,10 @@ interface Props {
 }
 
 const { project, heading: Heading = 'h2' } = Astro.props;
-const { title, description, category, technologies, status, repository } = project.data;
+const { title, description, category, secondaryCategory, technologies, status, repository } = project.data;
 ---
 
-<article class="project-summary">
+<article class="project-summary" data-project-areas={JSON.stringify([category, secondaryCategory].filter(Boolean))}>
   <div class="project-meta">
     <span>{category}</span>
     <span class="project-status">{status}</span>

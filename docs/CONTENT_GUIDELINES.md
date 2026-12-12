@@ -46,6 +46,16 @@ A Content Collection valida os metadados no build. O catálogo lê a coleção, 
 
 Ao adotar uma nova marca, edite `title` e, se necessário, `subtitle` e `description`. Preserve o nome do arquivo Markdown, que define o slug, e atualize `repository` apenas se o endereço oficial mudar. O título provisório, o slug e o repositório são independentes.
 
+## Metadados públicos do GitHub
+
+O filtro Área deriva de `category` e `secondaryCategory`, preserva `order` e exibe todos os projetos quando o JavaScript está desabilitado. Os estados editoriais continuam no Markdown.
+
+Execute `npm.cmd run github:update` na raiz para consultar a API REST sem token. A lista explícita em `src/lib/github-metadata.ts` autoriza `lucianofisica/tioluphd`, `lucianofisica/OrionProjetoEstudo-MMGD`, `lucianofisica/supermarket-app`, `lucianofisica/planilhasAutomatizadas` e `lucianofisica/personal-portfolio`. Para acrescentar um repositório público autorizado, inclua sua identificação nessa lista e a URL canônica no frontmatter do projeto. Revise o diff do snapshot após cada coleta.
+
+`src/data/github-projects.json` guarda `repositories`, indexado por `owner/repo` em minúsculas. Cada entrada registra URL, linguagem principal, bytes por linguagem, licença SPDX identificada, datas de atualização e último push do repositório, releases públicas, arquivamento e data de coleta em UTC. O build valida e lê esse JSON local. A interface mostra a release pública mais recente quando disponível. Os percentuais são calculados pelos bytes detectados pelo GitHub e arredondados para exibição. Eles descrevem o código do repositório. As datas de atualização e push tampouco medem contribuições individuais.
+
+Cada requisição tem tempo limite de oito segundos. Falhas transitórias mantêm a última entrada válida e a sua data de coleta. Uma resposta 404, uma identidade divergente ou visibilidade não pública remove a entrada. O script distingue 403 comum de limite primário ou secundário. Quando o limite é atingido, preserva os dados restantes e encerra as consultas daquela execução. Uma coleta parcial retorna código diferente de zero e grava as alterações válidas por substituição atômica. A automação da coleta fica para a Fase 7. [Documentação dos limites da API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+
 ## Imagens e arquivos
 
 O `BaseLayout.astro` inclui um único Lightbox. Em páginas Astro, envolva a miniatura de conteúdo com `ImageExpansionLink.astro` e aponte seu `href` para o arquivo integral aprovado. Sem conteúdo no slot, o componente gera a ação textual “Ampliar imagem”. Use `figure` e `figcaption` quando houver legenda ou crédito, pois o diálogo também os exibe. Deixe logotipos e imagens decorativas fora desse padrão.

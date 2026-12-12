@@ -1,0 +1,129 @@
+---
+import type { GitHubRepository } from '../lib/github-metadata';
+
+interface Props {
+  repository: GitHubRepository;
+}
+
+const { repository } = Astro.props;
+const languages = Object.entries(repository.languages)
+  .filter(([, bytes]) => bytes > 0)
+  .sort(([first, firstBytes], [second, secondBytes]) => secondBytes - firstBytes || first.localeCompare(second));
+const total = languages.reduce((sum, [, bytes]) => sum + bytes, 0);
+const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 });
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+const release = repository.releases[0];
+---
+
+<section class="content-section github-project" aria-labelledby="project-github-title">
+  <h2 id="project-github-title">Repositório no GitHub</h2>
+  <dl class="github-facts">
+    {repository.language && <div><dt>Linguagem principal</dt><dd>{repository.language}</dd></div>}
+    {repository.license && <div><dt>Licença identificada</dt><dd>{repository.license}</dd></div>}
+    {release && <div><dt>{release.prerelease ? 'Pré-release mais recente' : 'Release mais recente'}</dt><dd><a href={release.url}>{release.tag}</a></dd></div>}
+    {repository.archived && <div><dt>Estado do repositório</dt><dd>Arquivado no GitHub</dd></div>}
+    <div><dt>Data da coleta</dt><dd><time datetime={repository.collectedAt}>{date.format(new Date(repository.collectedAt))}</time></dd></div>
+  </dl>
+
+  {languages.length > 0 && (
+    <div class="github-languages">
+      <h3>Composição das linguagens</h3>
+      <div class="language-bar" aria-hidden="true">
+        {languages.map(([, bytes]) => <span class="language-color" style={`flex: ${bytes} 1 0px`}></span>)}
+      </div>
+      <ul class="link-list language-legend" role="list">
+        {languages.map(([language, bytes]) => (
+          <li class="language-color">
+            <span>{language}</span>
+            <span class="language-percent">{bytes / total < 0.001 ? '< 0,1%' : percent.format(bytes / total)}</span>
+          </li>
+        ))}
+      </ul>
+      <p>Os percentuais representam a composição do código detectada pelo GitHub. A proficiência nas linguagens é independente dessa distribuição.</p>
+    </div>
+  )}
+  <a class="outline-link" href={repository.url}>Abrir repositório no GitHub <span aria-hidden="true">↗</span></a>
+</section>
+
+<style>
+  .github-project {
+    padding: clamp(var(--space-4), 4vw, var(--space-6));
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
+  }
+
+  .github-project h2 {
+    margin-block-start: 0;
+  }
+
+  .github-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin-block: 0 var(--space-4);
+  }
+
+  .github-facts dt,
+  .github-languages p,
+  .language-percent {
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  .github-facts dd {
+    margin-inline-start: 0;
+  }
+
+  .github-languages h3 {
+    margin-block: 0 var(--space-2);
+    font-size: 1rem;
+  }
+
+  .language-bar {
+    display: flex;
+    block-size: .625rem;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .language-color {
+    --language-color: var(--color-accent);
+  }
+
+  .language-color:nth-child(4n + 2) { --language-color: light-dark(#08766f, #49c8b6); }
+  .language-color:nth-child(4n + 3) { --language-color: light-dark(#9d4222, #f69969); }
+  .language-color:nth-child(4n + 4) { --language-color: light-dark(#7843a4, #c49bf0); }
+  .language-color:nth-child(8n + 5) { --language-color: light-dark(#7b6210, #e4c75f); }
+  .language-color:nth-child(8n + 6) { --language-color: light-dark(#a43364, #ed87b0); }
+  .language-color:nth-child(8n + 7) { --language-color: light-dark(#456b21, #a5c86e); }
+  .language-color:nth-child(8n + 8) { --language-color: light-dark(#566275, #a4b4ca); }
+
+  .language-bar > span,
+  .language-legend li::before {
+    background: var(--language-color);
+  }
+
+  .language-legend {
+    margin-block: var(--space-2);
+    font-size: var(--text-small);
+  }
+
+  .language-legend li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+
+  .language-legend li::before {
+    content: '';
+    flex: 0 0 .55rem;
+    block-size: .55rem;
+    border-radius: 50%;
+  }
+
+  .language-percent {
+    white-space: nowrap;
+  }
+</style>

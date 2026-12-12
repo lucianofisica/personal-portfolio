@@ -1,9 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import ProjectGitHub from '../../components/ProjectGitHub.astro';
 import ProjectTechnologies from '../../components/ProjectTechnologies.astro';
 import { profile } from '../../content/profile';
+import snapshot from '../../data/github-projects.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { githubSnapshot, repositoryKey } from '../../lib/github-metadata';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map((project) => ({
@@ -19,6 +22,8 @@ interface Props {
 const { project } = Astro.props;
 const { title, subtitle, description, category, secondaryCategory, technologies, status, repository, links } = project.data;
 const { Content } = await render(project);
+const key = repositoryKey(repository);
+const github = key ? githubSnapshot.parse(snapshot).repositories[key] : undefined;
 ---
 
 <BaseLayout title={`${title} · Projetos · ${profile.name}`} description={description}>
@@ -39,11 +44,12 @@ const { Content } = await render(project);
     </header>
     <div class="prose case-content" data-image-lightbox-content>
       <Content />
-      {(repository || links.length > 0) && (
+      {github && <ProjectGitHub repository={github} />}
+      {((repository && !github) || links.length > 0) && (
         <section class="content-section" aria-labelledby="project-links">
           <h2 id="project-links">Links do projeto</h2>
           <ul class="link-list">
-            {repository && <li><a class="outline-link" href={repository}>Repositório no GitHub</a></li>}
+            {repository && !github && <li><a class="outline-link" href={repository}>Repositório no GitHub</a></li>}
             {links.map(({ label, url }) => <li><a class="outline-link" href={url}>{label}</a></li>)}
           </ul>
         </section>

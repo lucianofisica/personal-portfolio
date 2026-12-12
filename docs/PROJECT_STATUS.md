@@ -90,7 +90,18 @@ Na finalização da Fase 3B, uma nova consulta com `npm audit` reportou os mesmo
 - A definição das quatro marcas provisórias permanece em avaliação.
 - Confirmar as URLs institucionais da tese e da dissertação. A divulgação da fotografia coletiva de 2024 depende das autorizações das pessoas retratadas.
 - Confirmar o certificado e a denominação oficial da atividade de Engenharia de Dados de 2025. Incorporar as novas atividades em uma revisão futura dos currículos PDF.
-- Revisar a privacidade do repositório externo de certificados antes do lançamento. A Fase 5 — Interactive Portfolio é a próxima etapa e aguarda autorização.
+- Revisar a privacidade do repositório externo de certificados antes do lançamento.
+
+## Fase 5 — Interactive Portfolio
+
+As Fases 5A (planejamento) e 5B (implementação) estão concluídas e aprovadas. O catálogo oferece Todas e oito áreas extraídas da coleção, com contagem acessível e acesso aos cinco projetos sem JavaScript. Os estudos de caso exibem metadados e a composição das linguagens a partir do snapshot público versionado. O status editorial e a ordem dos projetos seguem no Markdown.
+
+A coleta de 12 de dezembro de 2026 confirmou cinco repositórios públicos com `archived: false`. A API identificou MIT no Tio Lu PhD e retornou listas vazias de releases públicas para os cinco. O comando manual e os procedimentos de manutenção estão no [guia de conteúdo](CONTENT_GUIDELINES.md#metadados-públicos-do-github).
+
+- `npm.cmd run check` verificou 33 arquivos com zero diagnósticos. `npm.cmd run build` gerou 13 páginas estáticas, inclusive com o `fetch` do Node bloqueado para verificar a independência da API no build.
+- Cinco testes com respostas simuladas cobriram falhas parciais, 404, repositório privado, dados inválidos, timeout, 403 comum e limites primário e secundário da API.
+- Na prévia, o catálogo e os cinco estudos de caso foram verificados em 320, 390, 768 e 1440 px nos três temas. Foram testados filtro por teclado, contagem, catálogo sem JavaScript, URLs, percentuais, ausência de rolagem horizontal e Lightbox em Início e Pesquisa. Os dois PDFs servidos conferem com os arquivos aprovados.
+- A atualização é manual por `npm.cmd run github:update` até a automação prevista para a Fase 7. A próxima etapa prevista é a Fase 6 — Internationalization.
 
 ## Entrega da Fase 4B
 

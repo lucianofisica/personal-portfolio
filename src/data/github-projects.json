@@ -1,0 +1,82 @@
+{
+  "repositories": {
+    "lucianofisica/tioluphd": {
+      "url": "https://github.com/lucianofisica/tioluphd",
+      "language": "Python",
+      "languages": {
+        "Python": 537794,
+        "HTML": 72923,
+        "CSS": 5473,
+        "Shell": 4775,
+        "JavaScript": 3649,
+        "PowerShell": 1977,
+        "Dockerfile": 1778,
+        "Mako": 704
+      },
+      "license": "MIT",
+      "updatedAt": "2026-12-10T07:00:36Z",
+      "pushedAt": "2026-11-11T03:35:16Z",
+      "archived": false,
+      "collectedAt": "2026-12-12T22:03:16.756Z",
+      "releases": []
+    },
+    "lucianofisica/orionprojetoestudo-mmgd": {
+      "url": "https://github.com/lucianofisica/OrionProjetoEstudo-MMGD",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 72879,
+        "Shell": 262
+      },
+      "license": null,
+      "updatedAt": "2026-04-07T02:34:56Z",
+      "pushedAt": "2025-09-16T03:46:23Z",
+      "archived": false,
+      "collectedAt": "2026-12-12T22:03:17.810Z",
+      "releases": []
+    },
+    "lucianofisica/supermarket-app": {
+      "url": "https://github.com/lucianofisica/supermarket-app",
+      "language": "Python",
+      "languages": {
+        "Python": 14939,
+        "Bru": 8532,
+        "Dockerfile": 284
+      },
+      "license": null,
+      "updatedAt": "2026-12-10T09:29:14Z",
+      "pushedAt": "2026-12-10T09:29:10Z",
+      "archived": false,
+      "collectedAt": "2026-12-12T22:03:18.674Z",
+      "releases": []
+    },
+    "lucianofisica/planilhasautomatizadas": {
+      "url": "https://github.com/lucianofisica/planilhasAutomatizadas",
+      "language": "Python",
+      "languages": {
+        "Python": 88348
+      },
+      "license": null,
+      "updatedAt": "2026-12-10T07:01:11Z",
+      "pushedAt": "2026-10-16T00:15:02Z",
+      "archived": false,
+      "collectedAt": "2026-12-12T22:03:19.681Z",
+      "releases": []
+    },
+    "lucianofisica/personal-portfolio": {
+      "url": "https://github.com/lucianofisica/personal-portfolio",
+      "language": "Astro",
+      "languages": {
+        "Astro": 35182,
+        "TypeScript": 10775,
+        "CSS": 5113,
+        "JavaScript": 177
+      },
+      "license": null,
+      "updatedAt": "2026-12-10T06:54:21Z",
+      "pushedAt": "2026-12-12T21:35:31Z",
+      "archived": false,
+      "collectedAt": "2026-12-12T22:03:20.544Z",
+      "releases": []
+    }
+  }
+}
