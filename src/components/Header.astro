@@ -1,39 +1,69 @@
 ---
 import ThemeSwitcher from './ThemeSwitcher.astro';
+import { useLocale } from '../i18n/locale';
 
 interface Props {
   themeStorageKey: string;
   pathname: string;
+  portuguese: string;
+  english: string;
+  alternateAnchors?: Record<string, string>;
 }
 
-const { themeStorageKey, pathname } = Astro.props;
+const { themeStorageKey, pathname, portuguese, english, alternateAnchors } = Astro.props;
+const { locale, local, t } = useLocale(Astro.currentLocale);
 const navigation = [
-  { label: 'Início', href: '/' },
-  { label: 'Sobre mim', href: '/about/' },
-  { label: 'Projetos', href: '/projects/' },
-  { label: 'Pesquisa', href: '/research/' },
-  { label: 'Currículo', href: '/resume/' },
-  { label: 'Contato', href: '/contact/' },
+  { label: t('Início', 'Home'), href: '/' },
+  { label: t('Sobre mim', 'About'), href: '/about/' },
+  { label: t('Projetos', 'Projects'), href: '/projects/' },
+  { label: t('Pesquisa', 'Research'), href: '/research/' },
+  { label: t('Currículo', 'Resume'), href: '/resume/' },
+  { label: t('Contato', 'Contact'), href: '/contact/' },
 ];
 ---
 
 <header class="site-header">
   <div class="container header-row">
     <span class="monogram" aria-hidden="true">LJ</span>
-    <nav aria-label="Navegação principal">
+    <nav aria-label={t('Navegação principal', 'Main navigation')}>
       <ul class="navigation">
         {navigation.map(({ label, href }) => (
           <li>
-            <a href={href} aria-current={pathname === href ? 'page' : href !== '/' && pathname.startsWith(href) ? 'location' : undefined}>
+            <a href={local(href)} aria-current={pathname === local(href) ? 'page' : href !== '/' && pathname.startsWith(local(href)) ? 'location' : undefined}>
               {label}
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    <ThemeSwitcher storageKey={themeStorageKey} />
+    <div class="header-preferences">
+      <nav class="language-control" aria-label={t('Idioma', 'Language')} data-alternate-anchors={JSON.stringify(alternateAnchors)}>
+        <a href={portuguese} lang="pt-BR" hreflang="pt-BR" aria-label="Português do Brasil" aria-current={locale === 'pt-BR' ? 'page' : undefined}>PT-BR</a>
+        <a href={english} lang="en" hreflang="en" aria-label="English" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+      </nav>
+      <ThemeSwitcher storageKey={themeStorageKey} />
+    </div>
   </div>
 </header>
+
+<script>
+  const control = document.querySelector<HTMLElement>('.language-control');
+  const links = [...(control?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
+  const alternateAnchors: Record<string, string> = JSON.parse(control?.dataset.alternateAnchors ?? '{}');
+  const updateLinks = () => {
+    const fragment = window.location.hash;
+    let id = '';
+    try { id = decodeURIComponent(fragment.slice(1)); } catch { /* Ignore malformed fragments. */ }
+    const suffix = id && document.getElementById(id) ? fragment : '';
+    for (const link of links) {
+      link.hash = suffix && !link.hasAttribute('aria-current') && Object.hasOwn(alternateAnchors, id)
+        ? encodeURIComponent(alternateAnchors[id])
+        : suffix;
+    }
+  };
+  updateLinks();
+  window.addEventListener('hashchange', updateLinks);
+</script>
 
 <style>
   .site-header {
@@ -62,7 +92,7 @@ const navigation = [
     letter-spacing: -0.06em;
   }
 
-  nav {
+  .header-row > nav {
     margin-inline-start: auto;
   }
 
@@ -93,6 +123,19 @@ const navigation = [
     text-underline-offset: 0.3em;
   }
 
+  .header-preferences,
+  .language-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+
+  .language-control {
+    gap: var(--space-1);
+  }
+
   @media (max-width: 42rem) {
     .header-row {
       display: grid;
@@ -104,7 +147,7 @@ const navigation = [
       gap: 0 var(--space-1);
     }
 
-    .header-row > :global(.theme-control) {
+    .header-preferences {
       grid-column: 2;
       justify-self: end;
     }

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useLocale } from '../i18n/locale';
+
+const { t, local } = useLocale(Astro.currentLocale);
+---
+
+<BaseLayout title={t("Página não encontrada · Portfólio", "Page not found · Portfolio")} description={t("Esta página não está disponível no portfólio.", "This page isn’t available on the portfolio.")} noIndex>
+  <div class="container page">
+    <h1 class="page-title">{t("Página não encontrada", "Page not found")}</h1>
+    <p class="lede">{t("O endereço pode ter mudado ou sido digitado incorretamente.", "The address may have changed or been entered incorrectly.")}</p>
+    <a class="outline-link" href={local("/")}>{t("Voltar ao início", "Back to home")}</a>
+  </div>
+</BaseLayout>

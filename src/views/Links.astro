@@ -1,0 +1,36 @@
+---
+import ProfileLinks from '../components/ProfileLinks.astro';
+import { profile } from '../content/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useLocale } from '../i18n/locale';
+
+const { t, local } = useLocale(Astro.currentLocale);
+---
+
+<BaseLayout title={`${t('Central de links', 'Links')} · ${profile.name}`} description={t("Perfis profissionais, acadêmicos e contato de Luciano J. R. B. Júnior.", "Professional and academic profiles and contact details for Luciano J. R. B. Júnior.")}>
+  <div class="container page links-page">
+    <h1 class="page-title">{t("Central de links", "Links")}</h1>
+    <p class="lede">{profile.name}</p>
+    <div class="prose">
+      <section class="content-section" aria-labelledby="professional-profiles">
+        <h2 id="professional-profiles">{t("Perfis profissionais", "Professional profiles")}</h2>
+        <ProfileLinks stacked />
+      </section>
+      <section class="content-section" aria-labelledby="academic-profiles">
+        <h2 id="academic-profiles">{t("Perfis acadêmicos", "Academic profiles")}</h2>
+        <ProfileLinks stacked group="academic" />
+        <a class="text-action" href={local("/research/")}>{t("Conhecer minha pesquisa", "Explore my research")}</a>
+      </section>
+      <section class="content-section" aria-labelledby="links-contact">
+        <h2 id="links-contact">{t("Contato", "Contact")}</h2>
+        <a class="outline-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .links-page {
+    max-inline-size: 29rem;
+  }
+</style>

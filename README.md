@@ -26,7 +26,7 @@ Se um servidor de desenvolvimento aberto antes da configuração da coleção mo
 
 O portfólio inclui Home, Sobre mim, catálogo com cinco estudos de caso, Pesquisa, Currículo, Contato e Central de links, com temas Sistema, Claro e Escuro. Consulte o [guia de conteúdo](docs/CONTENT_GUIDELINES.md) para editar o perfil ou adicionar projetos. O endereço padrão de desenvolvimento é `http://localhost:4321`.
 
-As Fases 5A e 5B estão concluídas e aprovadas. O catálogo filtra por área e os estudos de caso mostram a composição das linguagens com base no snapshot versionado da API REST do GitHub. A próxima etapa prevista é a Fase 6 — Internationalization. [Gerenciamento de conteúdo](docs/CONTENT_GUIDELINES.md#metadados-públicos-do-github)
+As Fases 6A e 6B estão concluídas e aprovadas. A internacionalização nativa do Astro oferece 12 pares de páginas indexáveis, com português brasileiro na raiz e inglês em `/en/`, além de duas páginas de erro. O seletor mantém a página equivalente e a preferência de tema. A próxima etapa prevista é a Fase 7 — Production Release. [Gerenciamento de conteúdo bilíngue](docs/CONTENT_GUIDELINES.md#conteúdo-bilíngue)
 
 Na página `/resume/`, o currículo HTML oferece impressão em A4 e downloads em PDF. A versão compacta é voltada a tecnologia e dados. A completa reúne a trajetória profissional, acadêmica, científica e docente.
 

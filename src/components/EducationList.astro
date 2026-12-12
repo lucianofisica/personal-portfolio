@@ -1,5 +1,10 @@
 ---
-import { profile } from '../content/profile';
+import { getProfile } from '../content/profile-en';
+import { workTitleTranslations } from '../content/academic-en';
+import { useLocale } from '../i18n/locale';
+
+const { english } = useLocale(Astro.currentLocale);
+const profile = getProfile(english);
 ---
 
 <ul class="education-list">
@@ -8,7 +13,12 @@ import { profile } from '../content/profile';
       <strong>{degree}</strong>
       <span>{institution} · {period}</span>
       <span>{status}{area && ` · ${area}`}</span>
-      {research && <span>{research.type} · {research.title}</span>}
+      {research && (
+        <span>
+          {research.type} · <span lang={english ? 'pt-BR' : undefined}>{research.title}</span>
+          {english && workTitleTranslations[research.title] && <span> · English translation: {workTitleTranslations[research.title]}</span>}
+        </span>
+      )}
     </li>
   ))}
 </ul>

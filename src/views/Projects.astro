@@ -1,0 +1,108 @@
+---
+import ProjectSummary from '../components/ProjectSummary.astro';
+import { profile } from '../content/profile';
+import { getProjects, projectArea } from '../content/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useLocale } from '../i18n/locale';
+
+const { t, english, formatLocale } = useLocale(Astro.currentLocale);
+
+const projects = await getProjects(english);
+const areas = [...new Set(projects.flatMap(({ areas }) => areas))]
+  .map((key) => ({ key, label: projectArea(key, english) }))
+  .sort((first, second) => first.label.localeCompare(second.label, formatLocale));
+---
+
+<BaseLayout title={`${t('Projetos', 'Projects')} · ${profile.name}`} description={t("Catálogo de projetos e estudos de caso de Luciano J. R. B. Júnior.", "Project catalog and case studies by Luciano J. R. B. Júnior.")}>
+  <div class="container page">
+    <h1 class="page-title">{t("Projetos", "Projects")}</h1>
+    <p class="lede">{t("Estudos de caso sobre os problemas, as decisões técnicas e os resultados de cada projeto.", "Case studies on the problems, technical decisions, and outcomes of each project.")}</p>
+    {projects.length > 0 ? (
+      <div id="project-catalog">
+        <div class="catalog-filter" hidden>
+          <label for="project-area">{t("Área", "Area")}</label>
+          <select id="project-area">
+            <option value="">{t("Todas", "All")}</option>
+            {areas.map(({ key, label }) => <option value={key}>{label}</option>)}
+          </select>
+          <p role="status" aria-atomic="true" data-one={t("projeto", "project")} data-many={t("projetos", "projects")} data-format={formatLocale}></p>
+        </div>
+        <div class="project-grid">
+          {projects.map((project) => <ProjectSummary project={project} />)}
+        </div>
+      </div>
+    ) : (
+      <p class="empty-state">{t("Ainda não há projetos disponíveis no catálogo.", "No projects are available yet.")}</p>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  const catalog = document.querySelector('#project-catalog');
+  const filter = catalog?.querySelector<HTMLElement>('.catalog-filter');
+  const select = filter?.querySelector('select');
+  const status = filter?.querySelector<HTMLElement>('[role="status"]');
+  if (catalog && filter && select && status) {
+    const cards = [...catalog.querySelectorAll<HTMLElement>('[data-project-areas]')].map((card) => ({
+      card,
+      areas: JSON.parse(card.dataset.projectAreas ?? '[]') as string[],
+    }));
+    const update = () => {
+      let count = 0;
+      for (const { card, areas } of cards) {
+        card.hidden = select.value !== '' && !areas.includes(select.value);
+        if (!card.hidden) count++;
+      }
+      const number = new Intl.NumberFormat(status.dataset.format).format(count);
+      status.textContent = `${number} ${count === 1 ? status.dataset.one : status.dataset.many}`;
+    };
+    select.addEventListener('change', update);
+    update();
+    filter.hidden = false;
+  }
+</script>
+
+<style>
+  .catalog-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-block-end: var(--space-4);
+  }
+
+  .catalog-filter[hidden],
+  .project-grid > :global([hidden]) {
+    display: none;
+  }
+
+  .catalog-filter label {
+    font-weight: 650;
+  }
+
+  .catalog-filter select {
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-small);
+  }
+
+  .catalog-filter p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  .empty-state {
+    max-inline-size: var(--measure);
+    padding: var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+</style>

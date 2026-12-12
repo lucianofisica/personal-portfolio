@@ -1,5 +1,8 @@
 ---
-import { profile } from '../content/profile';
+import { getProfile } from '../content/profile-en';
+import { useLocale } from '../i18n/locale';
+
+const { t, english } = useLocale(Astro.currentLocale);
 
 interface Props {
   stacked?: boolean;
@@ -8,11 +11,12 @@ interface Props {
 }
 
 const { stacked = false, quiet = false, group = 'professional' } = Astro.props;
+const profile = getProfile(english);
 const academic = group === 'academic';
 const links = academic ? profile.academicLinks : profile.links;
 ---
 
-<ul class:list={['link-list', { stacked }]} aria-label={academic ? 'Perfis acadêmicos' : 'Perfis profissionais'}>
+<ul class:list={['link-list', { stacked }]} aria-label={academic ? t('Perfis acadêmicos', 'Academic profiles') : t('Perfis profissionais', 'Professional profiles')}>
   {links.map(({ label, href }) => (
     <li>
       <a class={quiet ? 'text-action' : 'outline-link'} href={href}>{label} <span aria-hidden="true">↗</span></a>

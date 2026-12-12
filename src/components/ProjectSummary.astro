@@ -1,17 +1,20 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Project } from '../content/projects';
 import ProjectTechnologies from './ProjectTechnologies.astro';
+import { useLocale } from '../i18n/locale';
+
+const { t, local } = useLocale(Astro.currentLocale);
 
 interface Props {
-  project: CollectionEntry<'projects'>;
+  project: Project;
   heading?: 'h2' | 'h3';
 }
 
 const { project, heading: Heading = 'h2' } = Astro.props;
-const { title, description, category, secondaryCategory, technologies, status, repository } = project.data;
+const { title, description, category, technologies, status, repository } = project.data;
 ---
 
-<article class="project-summary" data-project-areas={JSON.stringify([category, secondaryCategory].filter(Boolean))}>
+<article class="project-summary" data-project-areas={JSON.stringify(project.areas)}>
   <div class="project-meta">
     <span>{category}</span>
     <span class="project-status">{status}</span>
@@ -21,7 +24,7 @@ const { title, description, category, secondaryCategory, technologies, status, r
   <ProjectTechnologies technologies={technologies.slice(0, 4)} />
   <ul class="link-list">
     <li>
-      <a class="outline-link" href={`/projects/${project.id}/`} aria-label={`Ver estudo de caso: ${title}`}>Ver estudo de caso</a>
+      <a class="outline-link" href={local(`/projects/${project.id}/`)} aria-label={`${t('Ver estudo de caso', 'View case study')}: ${title}`}>{t("Ver estudo de caso", "View case study")}</a>
     </li>
     {repository && (
       <li><a class="text-action" href={repository} aria-label={`GitHub: ${title}`}>GitHub <span aria-hidden="true">↗</span></a></li>

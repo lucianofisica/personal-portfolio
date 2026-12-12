@@ -101,7 +101,7 @@ A coleta de 12 de dezembro de 2026 confirmou cinco repositórios públicos com `
 - `npm.cmd run check` verificou 33 arquivos com zero diagnósticos. `npm.cmd run build` gerou 13 páginas estáticas, inclusive com o `fetch` do Node bloqueado para verificar a independência da API no build.
 - Cinco testes com respostas simuladas cobriram falhas parciais, 404, repositório privado, dados inválidos, timeout, 403 comum e limites primário e secundário da API.
 - Na prévia, o catálogo e os cinco estudos de caso foram verificados em 320, 390, 768 e 1440 px nos três temas. Foram testados filtro por teclado, contagem, catálogo sem JavaScript, URLs, percentuais, ausência de rolagem horizontal e Lightbox em Início e Pesquisa. Os dois PDFs servidos conferem com os arquivos aprovados.
-- A atualização é manual por `npm.cmd run github:update` até a automação prevista para a Fase 7. A próxima etapa prevista é a Fase 6 — Internationalization.
+- A atualização é manual por `npm.cmd run github:update` até a automação prevista para a Fase 7.
 
 ## Entrega da Fase 4B
 
@@ -110,3 +110,13 @@ A coleta de 12 de dezembro de 2026 confirmou cinco repositórios públicos com `
 - O Lightbox global usa um diálogo nativo no layout comum. Exibe imagens integrais com legenda e crédito, restaura foco e rolagem ao fechar e mantém os links diretos como fallback sem JavaScript.
 - O proprietário confirmou expressamente os direitos e autorizou a reutilização pública da Figura 5 do artigo de 2023. Pesquisa usa o recorte autoral de 664 × 243 px, com legenda em português e crédito. Originais privados, PDFs acadêmicos e demais materiais sem autorização permanecem fora do repositório.
 - A revisão anterior conferiu 13 rotas, 52 combinações de rota e largura, os três temas, seis equações e 48 ciclos do Lightbox em Pesquisa. A validação de encerramento confirmou a verificação de tipos e o build estático.
+
+## Fase 6 — Internationalization
+
+As Fases 6A e 6B estão concluídas e aprovadas visual e editorialmente. O roteamento nativo do Astro preserva as 12 rotas indexáveis em português brasileiro na raiz e gera equivalentes em `/en/`, incluindo os cinco estudos de caso. As views, os componentes e os dados comuns são compartilhados. O seletor mantém a página equivalente, o tema e, com JavaScript, as âncoras correspondentes. O layout gera SEO localizado, canonical próprio e `hreflang` recíproco. A próxima etapa prevista é a Fase 7 — Production Release. [Guia de manutenção bilíngue](CONTENT_GUIDELINES.md#conteúdo-bilíngue)
+
+- `npm.cmd run check` verificou 55 arquivos sem diagnósticos. `npm.cmd run build` gerou 26 páginas estáticas com o `fetch` do Node bloqueado. Os cinco testes da integração com GitHub passaram.
+- Na validação de encerramento, as oito categorias e a opção Todas retornaram os mesmos slugs, na mesma ordem editorial, nos dois idiomas. As 24 rotas indexáveis e as duas páginas de erro foram verificadas na prévia.
+- No Chrome, a prévia confirmou os 12 pares, os links nos dois idiomas, os metadados de SEO, as páginas de erro e a troca com e sem JavaScript. Foram conferidas 96 combinações de rota e largura (320, 390, 768 e 1440 px), além dos três temas, navegação por teclado, âncoras, filtros, Lightbox, detalhes de eventos e estilos de impressão. As seis equações usam a mesma marcação MathML, e as sete figuras usam os mesmos arquivos nos dois idiomas.
+- O snapshot e os dois PDFs aprovados mantêm seus hashes. Os downloads em inglês informam que os arquivos estão em português. A atualização dos PDFs em português e a criação e aprovação das duas versões inglesas ficam pendentes.
+- `/404.html` é o fallback estático. A página inglesa de apoio em `/en/404/` já existe, e o tratamento HTTP localizado na hospedagem fica para a Fase 7.

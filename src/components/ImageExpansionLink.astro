@@ -1,4 +1,7 @@
 ---
+import { useLocale } from '../i18n/locale';
+
+const { t } = useLocale(Astro.currentLocale);
 interface Props {
   href: string;
   description: string;
@@ -8,8 +11,8 @@ const { href, description } = Astro.props;
 const thumbnail = Astro.slots.has('default');
 ---
 
-<a class={thumbnail ? 'image-expansion-thumbnail' : 'text-action'} href={href} data-image-expansion aria-label={`Ampliar imagem: ${description}`}>
-  {thumbnail ? <slot /> : 'Ampliar imagem'}
+<a class={thumbnail ? 'image-expansion-thumbnail' : 'text-action'} href={href} data-image-expansion aria-label={`${t('Ampliar imagem', 'Enlarge image')}: ${description}`}>
+  {thumbnail ? <slot /> : t('Ampliar imagem', 'Enlarge image')}
 </a>
 
 <style>

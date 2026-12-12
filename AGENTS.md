@@ -2,7 +2,7 @@
 
 - Este repositório reúne o portfólio profissional, acadêmico e científico de Luciano J. R. B. Júnior. O projeto também documenta o aprendizado em Engenharia de Software.
 - Use Astro estático, TypeScript strict, HTML semântico, CSS nativo com tokens e npm com lockfile. Introduza Markdown e Content Collections quando houver estudos de caso e React quando uma interação concreta justificar seu uso.
-- Escreva a interface em português do Brasil, com `lang="pt-BR"` e rotas na raiz. O inglês fica para a Fase 6. Prefira inglês em nomes técnicos, caminhos e mensagens de commit.
+- Mantenha a interface em português do Brasil na raiz e em inglês sob `/en/`, com `lang` correspondente. Preserve as URLs existentes e os pares de tradução. Prefira inglês em nomes técnicos, caminhos e mensagens de commit.
 - Mantenha o conteúdo separado da interface. Reutilize layout e componentes quando houver duplicação relevante. Preserve páginas responsivas e acessíveis.
 - Consulte `docs/DESIGN_SYSTEM.md` ao alterar interface ou temas. Mantenha a URL oficial de produção em `astro.config.mjs` e use caminhos locais para navegação e recursos do site.
 - Antes de editar, leia `docs/PROJECT_STATUS.md` e verifique o estado do Git. Preserve arquivos e alterações do usuário. Use `rtk` e `npm.cmd` no PowerShell local, com `npm.cmd ci`, `npm.cmd run dev`, `npm.cmd run check`, `npm.cmd run build` e `npm.cmd run preview` quando aplicáveis.

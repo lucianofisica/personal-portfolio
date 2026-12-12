@@ -2,22 +2,28 @@
 import Header from '../components/Header.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import { profile } from '../content/profile';
+import { localizedPath, pathWithoutLocale, useLocale } from '../i18n/locale';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   noIndex?: boolean;
+  alternateAnchors?: Record<string, string>;
 }
 
-const { title, description, noIndex = false } = Astro.props;
+const { title, description, noIndex = false, alternateAnchors } = Astro.props;
 const themeStorageKey = 'portfolio-theme';
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const { locale, local, t } = useLocale(Astro.currentLocale);
 const canonical = !noIndex && Astro.site ? new URL(pathname, Astro.site).href : undefined;
+const route = noIndex ? '/404/' : pathWithoutLocale(pathname);
+const portuguese = noIndex ? '/404.html' : localizedPath('pt-BR', route);
+const english = localizedPath('en', route);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,28 +42,32 @@ const canonical = !noIndex && Astro.site ? new URL(pathname, Astro.site).href : 
     {canonical && (
       <>
         <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="pt-BR" href={new URL(portuguese, canonical).href} />
+        <link rel="alternate" hreflang="en" href={new URL(english, canonical).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(portuguese, canonical).href} />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:locale" content={t('pt_BR', 'en_US')} />
+        <meta property="og:locale:alternate" content={t('en_US', 'pt_BR')} />
       </>
     )}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
-    <Header themeStorageKey={themeStorageKey} pathname={pathname} />
+    <a class="skip-link" href="#main-content">{t('Ir para o conteúdo', 'Skip to content')}</a>
+    <Header themeStorageKey={themeStorageKey} pathname={pathname} {portuguese} {english} {alternateAnchors} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
       <div class="container footer-row">
         <small>{profile.name}</small>
-        <nav aria-label="Navegação do rodapé">
-          <a href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Contato</a>
-          <a href="/links/" aria-current={pathname === '/links/' ? 'page' : undefined}>Central de links</a>
+        <nav aria-label={t('Navegação do rodapé', 'Footer navigation')}>
+          <a href={local('/contact/')} aria-current={pathname === local('/contact/') ? 'page' : undefined}>{t('Contato', 'Contact')}</a>
+          <a href={local('/links/')} aria-current={pathname === local('/links/') ? 'page' : undefined}>{t('Central de links', 'Links')}</a>
         </nav>
       </div>
     </footer>

@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import ImageExpansionLink from './ImageExpansionLink.astro';
+import { useLocale } from '../i18n/locale';
+
+const { t } = useLocale(Astro.currentLocale);
 
 interface Props {
   number: number | string;
@@ -15,15 +18,15 @@ const { number, image, alt, caption } = Astro.props;
 
 <figure>
   <div class="figure-panel">
-    <ImageExpansionLink href={image.src} description={`Figura ${number}. ${caption}`}>
+    <ImageExpansionLink href={image.src} description={`${t('Figura', 'Figure')} ${number}. ${caption}`}>
       <Image src={image} alt={alt} format="png" widths={[360, 720]} sizes="(min-width: 64rem) 22rem, (min-width: 52rem) 38vw, (min-width: 24rem) 22rem, 90vw" loading="lazy" />
     </ImageExpansionLink>
   </div>
   <figcaption>
-    <strong>Figura {number}.</strong> {caption}
+    <strong>{t('Figura', 'Figure')} {number}.</strong> {caption}
     <small><slot /></small>
   </figcaption>
-  <ImageExpansionLink href={image.src} description={`Figura ${number}. ${caption}`} />
+  <ImageExpansionLink href={image.src} description={`${t('Figura', 'Figure')} ${number}. ${caption}`} />
 </figure>
 
 <style>

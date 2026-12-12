@@ -1,4 +1,7 @@
 ---
+import { useLocale } from '../i18n/locale';
+
+const { local } = useLocale(Astro.currentLocale);
 interface Props {
   entries: { role: string; organization: string; location?: string; period: string; activities: string[]; links?: { label: string; href: string }[] }[];
   compact?: boolean;
@@ -13,7 +16,7 @@ const { entries, compact = false } = Astro.props;
       <h3>{role} · {organization}</h3>
       <p>{period}{location && ` · ${location}`}</p>
       {!compact && <ul class="activities">{activities.map((activity) => <li>{activity}</li>)}</ul>}
-      {links && <ul class="link-list">{links.map(({ label, href }) => <li><a class="text-action" href={href}>{label}</a></li>)}</ul>}
+      {links && <ul class="link-list">{links.map(({ label, href }) => <li><a class="text-action" href={href.startsWith('/') ? local(href) : href}>{label}</a></li>)}</ul>}
     </li>
   ))}
 </ul>

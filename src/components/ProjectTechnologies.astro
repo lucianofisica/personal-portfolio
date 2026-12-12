@@ -1,4 +1,7 @@
 ---
+import { useLocale } from '../i18n/locale';
+
+const { t } = useLocale(Astro.currentLocale);
 interface Props {
   technologies: string[];
 }
@@ -6,7 +9,7 @@ interface Props {
 const { technologies } = Astro.props;
 ---
 
-<ul class="technologies" aria-label="Tecnologias">
+<ul class="technologies" aria-label={t("Tecnologias", "Technologies")}>
   {technologies.map((technology) => <li>{technology}</li>)}
 </ul>
 

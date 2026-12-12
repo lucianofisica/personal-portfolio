@@ -1,33 +1,5 @@
 ---
-import ProfileLinks from '../components/ProfileLinks.astro';
-import { profile } from '../content/profile';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Links from '../views/Links.astro';
 ---
 
-<BaseLayout title={`Central de links · ${profile.name}`} description="Perfis profissionais, acadêmicos e contato de Luciano J. R. B. Júnior.">
-  <div class="container page links-page">
-    <h1 class="page-title">Central de links</h1>
-    <p class="lede">{profile.name}</p>
-    <div class="prose">
-      <section class="content-section" aria-labelledby="professional-profiles">
-        <h2 id="professional-profiles">Perfis profissionais</h2>
-        <ProfileLinks stacked />
-      </section>
-      <section class="content-section" aria-labelledby="academic-profiles">
-        <h2 id="academic-profiles">Perfis acadêmicos</h2>
-        <ProfileLinks stacked group="academic" />
-        <a class="text-action" href="/research/">Conhecer minha pesquisa</a>
-      </section>
-      <section class="content-section" aria-labelledby="links-contact">
-        <h2 id="links-contact">Contato</h2>
-        <a class="outline-link" href={`mailto:${profile.email}`}>{profile.email}</a>
-      </section>
-    </div>
-  </div>
-</BaseLayout>
-
-<style>
-  .links-page {
-    max-inline-size: 29rem;
-  }
-</style>
+<Links />

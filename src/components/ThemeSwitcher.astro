@@ -1,4 +1,7 @@
 ---
+import { useLocale } from '../i18n/locale';
+
+const { t } = useLocale(Astro.currentLocale);
 interface Props {
   storageKey: string;
 }
@@ -7,11 +10,11 @@ const { storageKey } = Astro.props;
 ---
 
 <label class="theme-control" for="theme-preference" hidden>
-  <span>Tema</span>
+  <span>{t("Tema", "Theme")}</span>
   <select id="theme-preference" data-storage-key={storageKey}>
-    <option value="system">Sistema</option>
-    <option value="light">Claro</option>
-    <option value="dark">Escuro</option>
+    <option value="system">{t("Sistema", "System")}</option>
+    <option value="light">{t("Claro", "Light")}</option>
+    <option value="dark">{t("Escuro", "Dark")}</option>
   </select>
 </label>
 

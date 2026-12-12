@@ -1,10 +1,16 @@
-<dialog id="image-lightbox" aria-label="Imagem ampliada">
+---
+import { useLocale } from '../i18n/locale';
+
+const { t } = useLocale(Astro.currentLocale);
+---
+
+<dialog id="image-lightbox" aria-label={t('Imagem ampliada', 'Enlarged image')}>
   <div class="lightbox-controls">
-    <button type="button" data-original-size-toggle aria-pressed="false">Tamanho original</button>
-    <button type="button" data-lightbox-close aria-label="Fechar imagem ampliada" autofocus>×</button>
+    <button type="button" data-original-size-toggle aria-pressed="false">{t('Tamanho original', 'Original size')}</button>
+    <button type="button" data-lightbox-close aria-label={t('Fechar imagem ampliada', 'Close enlarged image')} autofocus>×</button>
   </div>
   <figure>
-    <div class="lightbox-frame" role="region" aria-label="Área da imagem">
+    <div class="lightbox-frame" role="region" aria-label={t('Área da imagem', 'Image area')}>
       <img alt="" />
     </div>
     <figcaption></figcaption>

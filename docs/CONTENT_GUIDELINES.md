@@ -1,5 +1,26 @@
 # Gerenciamento de conteúdo
 
+## Conteúdo bilíngue
+
+Mantenha as rotas em português na raiz e as equivalentes em `src/pages/en/`. As rotas chamam as views compartilhadas em `src/views/`. Em componentes, use `useLocale(Astro.currentLocale)` para rótulos curtos, formatação e links internos. Links para arquivos públicos, DOI, e-mail e sites externos mantêm seus destinos. Use `en-US` para datas, números e percentuais em inglês.
+
+Mantenha os dados de referência em `profile.ts`, `career.ts` e `academic.ts`. Atualize os módulos correspondentes `*-en.ts` ao editar conteúdo localizado. As traduções reutilizam instituições, identificadores e arquivos, e os pares de listas precisam manter a mesma ordem. Preserve títulos bibliográficos, nomes próprios, unidades e equações. Na página Pesquisa, o título traduzido de um trabalho acadêmico aparece identificado junto ao original.
+
+| Português | Inglês |
+| --- | --- |
+| Doutorado em Física / graduando em Engenharia de Software | PhD in Physics / Software Engineering Undergraduate |
+| Física Teórica e Computacional / Computação Científica | Theoretical and Computational Physics / Scientific Computing |
+| Iniciação científica / experiência científica | Undergraduate Research / Research Experience |
+| Extensão universitária / divulgação científica / formação complementar | University Outreach / Science Outreach / Additional Training |
+| Instabilidade modulacional / autoaprisionamento / desordem correlacionada / emaranhamento quântico | Modulational Instability / Self-trapping / Correlated Disorder / Quantum Entanglement |
+| Dissertação de mestrado / tese de doutorado / TCC | Master’s Thesis / Doctoral Dissertation / Undergraduate Thesis |
+
+Para cada projeto em `src/content/projects/`, crie uma tradução em `src/content/projects-en/` com o mesmo nome de arquivo e a mesma hierarquia de títulos Markdown. Na tradução, cadastre a descrição, o subtítulo quando existir e os rótulos dos links na ordem original. O título do projeto, as categorias, a ordem, os destaques, o estado editorial, as tecnologias, os destinos e o snapshot do GitHub vêm da entrada principal. Atualize o mapa de rótulos em `src/content/projects.ts` se acrescentar uma categoria. O build recusa pares ausentes, órfãos ou incompatíveis.
+
+O layout gera canonical próprio e alternates recíprocos para PT-BR e EN. O `x-default` usa o equivalente em português. Mantenha as duas páginas de erro fora do futuro sitemap. O Astro estático usa `/404.html` como fallback e oferece `/en/404/` como página inglesa de apoio. A regra da hospedagem para devolver a página inglesa com status HTTP 404 sob `/en/` fica para a Fase 7.
+
+Os downloads atuais são os PDFs aprovados em português. Identifique o idioma na versão inglesa do currículo. A revisão das duas versões em português e a criação e aprovação do Compact Resume e do Full CV em inglês ficam para uma entrega futura.
+
 ## Perfil e links profissionais
 
 Edite `src/content/profile.ts` para atualizar nome, localização, apresentações, formação, interesses e links profissionais e acadêmicos. Atualize o campo `email` para alterar o `mailto:` nas páginas. Na formação, mantenha instituição, período, situação e previsão de conclusão quando aplicável. Área, tese e dissertação são opcionais. Cadastre apenas destinos confirmados com rótulo descritivo.

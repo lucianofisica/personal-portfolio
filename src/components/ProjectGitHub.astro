@@ -1,5 +1,8 @@
 ---
 import type { GitHubRepository } from '../lib/github-metadata';
+import { useLocale } from '../i18n/locale';
+
+const { t, formatLocale } = useLocale(Astro.currentLocale);
 
 interface Props {
   repository: GitHubRepository;
@@ -10,24 +13,24 @@ const languages = Object.entries(repository.languages)
   .filter(([, bytes]) => bytes > 0)
   .sort(([first, firstBytes], [second, secondBytes]) => secondBytes - firstBytes || first.localeCompare(second));
 const total = languages.reduce((sum, [, bytes]) => sum + bytes, 0);
-const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 });
-const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+const percent = new Intl.NumberFormat(formatLocale, { style: 'percent', maximumFractionDigits: 1 });
+const date = new Intl.DateTimeFormat(formatLocale, { dateStyle: 'long', timeZone: 'UTC' });
 const release = repository.releases[0];
 ---
 
 <section class="content-section github-project" aria-labelledby="project-github-title">
-  <h2 id="project-github-title">Repositório no GitHub</h2>
+  <h2 id="project-github-title">{t("Repositório no GitHub", "GitHub repository")}</h2>
   <dl class="github-facts">
-    {repository.language && <div><dt>Linguagem principal</dt><dd>{repository.language}</dd></div>}
-    {repository.license && <div><dt>Licença identificada</dt><dd>{repository.license}</dd></div>}
-    {release && <div><dt>{release.prerelease ? 'Pré-release mais recente' : 'Release mais recente'}</dt><dd><a href={release.url}>{release.tag}</a></dd></div>}
-    {repository.archived && <div><dt>Estado do repositório</dt><dd>Arquivado no GitHub</dd></div>}
-    <div><dt>Data da coleta</dt><dd><time datetime={repository.collectedAt}>{date.format(new Date(repository.collectedAt))}</time></dd></div>
+    {repository.language && <div><dt>{t("Linguagem principal", "Primary language")}</dt><dd>{repository.language}</dd></div>}
+    {repository.license && <div><dt>{t("Licença identificada", "Detected license")}</dt><dd>{repository.license}</dd></div>}
+    {release && <div><dt>{release.prerelease ? t('Pré-release mais recente', 'Latest prerelease') : t('Release mais recente', 'Latest release')}</dt><dd><a href={release.url}>{release.tag}</a></dd></div>}
+    {repository.archived && <div><dt>{t("Estado do repositório", "Repository status")}</dt><dd>{t("Arquivado no GitHub", "Archived on GitHub")}</dd></div>}
+    <div><dt>{t("Data da coleta", "Snapshot date")}</dt><dd><time datetime={repository.collectedAt}>{date.format(new Date(repository.collectedAt))}</time></dd></div>
   </dl>
 
   {languages.length > 0 && (
     <div class="github-languages">
-      <h3>Composição das linguagens</h3>
+      <h3>{t("Composição das linguagens", "Language breakdown")}</h3>
       <div class="language-bar" aria-hidden="true">
         {languages.map(([, bytes]) => <span class="language-color" style={`flex: ${bytes} 1 0px`}></span>)}
       </div>
@@ -35,14 +38,14 @@ const release = repository.releases[0];
         {languages.map(([language, bytes]) => (
           <li class="language-color">
             <span>{language}</span>
-            <span class="language-percent">{bytes / total < 0.001 ? '< 0,1%' : percent.format(bytes / total)}</span>
+            <span class="language-percent">{bytes / total < 0.001 ? t('< 0,1%', '< 0.1%') : percent.format(bytes / total)}</span>
           </li>
         ))}
       </ul>
-      <p>Os percentuais representam a composição do código detectada pelo GitHub. A proficiência nas linguagens é independente dessa distribuição.</p>
+      <p>{t("Os percentuais representam a composição do código detectada pelo GitHub. A proficiência nas linguagens é independente dessa distribuição.", "Percentages show the language breakdown of the code detected by GitHub. Language proficiency is separate from this breakdown.")}</p>
     </div>
   )}
-  <a class="outline-link" href={repository.url}>Abrir repositório no GitHub <span aria-hidden="true">↗</span></a>
+  <a class="outline-link" href={repository.url}>{t('Abrir repositório no GitHub', 'Open GitHub repository')} <span aria-hidden="true">↗</span></a>
 </section>
 
 <style>

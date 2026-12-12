@@ -29,4 +29,13 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const projectsEn = defineCollection({
+  loader: glob({ base: './src/content/projects-en', pattern: '*.md' }),
+  schema: z.strictObject({
+    description: z.string().trim().min(1),
+    subtitle: z.string().trim().min(1).optional(),
+    linkLabels: z.array(z.string().trim().min(1)).default([]),
+  }),
+});
+
+export const collections = { projects, projectsEn };
