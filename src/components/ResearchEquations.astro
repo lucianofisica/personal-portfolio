@@ -1,0 +1,134 @@
+---
+interface Props {
+  model: 'hubbard' | 'saturation' | 'dimer' | 'threshold' | 'purity';
+}
+
+const { model } = Astro.props;
+---
+
+<div class="equations">
+  {model === 'hubbard' && (
+    <>
+      <math display="block">
+        <mtable columnalign="left">
+          <mtr><mtd>
+            <mi>i</mi><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
+            <mo>=</mo><mo>(</mo><msub><mi>β</mi><mi>n</mi></msub><mo>+</mo><msub><mi>β</mi><mi>m</mi></msub><mo>)</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow></msub>
+          </mtd></mtr>
+          <mtr><mtd>
+            <mspace width="1em" /><mo>+</mo><mi>κ</mi><mo>(</mo>
+            <msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>m</mi></mrow></msub><mo>+</mo>
+            <msub><mi>c</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>m</mi></mrow></msub>
+          </mtd></mtr>
+          <mtr><mtd>
+            <mspace width="2em" /><mo>+</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub>
+            <mo>+</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+          </mtd></mtr>
+          <mtr><mtd>
+            <mspace width="1em" /><mo>+</mo><mi>χ</mi><msup><mrow><mo>|</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow></msub><mo>|</mo></mrow><mn>2</mn></msup><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow></msub>
+            <mo>+</mo><mi>U</mi><msub><mi>δ</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow></msub><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow></msub>
+          </mtd></mtr>
+        </mtable>
+      </math>
+      <p class="source">Artigo de 2026, equação (1), p. 2 do PDF. Nas unidades do artigo ℏ = 1.</p>
+      <p>c<sub>n,m</sub> é a amplitude no guia (n, m). β<sub>n</sub> e β<sub>m</sub> são as constantes de propagação, κ é o acoplamento entre vizinhos e χ é a não linearidade de Kerr. O termo Uδ<sub>n,m</sub> atua apenas na diagonal (n = m). A coordenada longitudinal t representa o tempo efetivo na aproximação paraxial.</p>
+    </>
+  )}
+
+  {model === 'saturation' && (
+    <>
+      <math display="block">
+        <mtable columnalign="left">
+          <mtr><mtd>
+            <mi>i</mi><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>ψ</mi><mi>n</mi></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
+            <mo>+</mo><mi>α</mi><msub><mi>ψ</mi><mi>n</mi></msub>
+            <mo>−</mo><mi>β</mi><mo>(</mo><msub><mi>ψ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ψ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo>
+          </mtd></mtr>
+          <mtr><mtd>
+            <mspace width="1em" /><mo>−</mo><mi>χ</mi><mfrac>
+              <msup><mrow><mo>|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo>|</mo></mrow><mn>2</mn></msup>
+              <mrow><mn>1</mn><mo>+</mo><mi>ζ</mi><msup><mrow><mo>|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo>|</mo></mrow><mn>2</mn></msup></mrow>
+            </mfrac><msub><mi>ψ</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn>
+          </mtd></mtr>
+        </mtable>
+      </math>
+      <p class="source">Artigo de 2023, equação (1), p. 6631.</p>
+      <p>ψ<sub>n</sub> é a amplitude no sítio n. α é a energia local, β é o acoplamento entre vizinhos, χ é a intensidade da não linearidade e ζ regula a saturação. O estudo usa uma cadeia sem desordem, com α = 0 e β = 1.</p>
+    </>
+  )}
+
+  {model === 'dimer' && (
+    <>
+      <math display="block">
+        <mtable columnalign="left">
+          <mtr><mtd>
+            <mi>i</mi><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>ψ</mi><mi>n</mi></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
+            <mo>=</mo><mi>β</mi><mo>(</mo><msub><mi>ψ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ψ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo>
+          </mtd></mtr>
+          <mtr><mtd>
+            <mspace width="1em" /><mo>+</mo><mo>(</mo><msub><mi>α</mi><mi>n</mi></msub><mo>−</mo><mi>χ</mi><msup><mrow><mo>|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>)</mo><msub><mi>ψ</mi><mi>n</mi></msub>
+          </mtd></mtr>
+        </mtable>
+      </math>
+      <p class="source">Tese, equação (5.1), p. 58.</p>
+      <p>β é o acoplamento entre vizinhos, χ mede a não linearidade e α<sub>n</sub> é a energia local. No modelo de dímero aleatório, um dos dois valores de energia ocorre sempre em pares consecutivos.</p>
+      <math display="block">
+        <msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder>
+        <msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><msub><mi>n</mi><mn>0</mn></msub><mo>)</mo></mrow><mn>2</mn></msup>
+        <msup><mrow><mo>|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo>|</mo></mrow><mn>2</mn></msup>
+      </math>
+      <p class="source">Tese, equação (5.3), p. 60.</p>
+      <p>O desvio médio quadrático σ² mede o espalhamento em torno do sítio inicial n<sub>0</sub>. O peso |ψ<sub>n</sub>|² é a probabilidade no sítio n.</p>
+    </>
+  )}
+
+  {model === 'threshold' && (
+    <>
+      <math display="block">
+        <msub><mi>χ</mi><mrow><mi mathvariant="normal">IM</mi><mo>,</mo><mi>ζ</mi></mrow></msub><mo>=</mo>
+        <mfrac><mrow><mn>2</mn><msup><mi>π</mi><mn>2</mn></msup></mrow><mi>L</mi></mfrac><mo>+</mo>
+        <mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>ζ</mi></mrow><msup><mi>L</mi><mn>2</mn></msup></mfrac>
+      </math>
+      <p class="source">Dissertação, equação (3.17), p. 41.</p>
+      <p>χ<sub>IM,ζ</sub> é o limiar estimado para uma cadeia unidimensional periódica de comprimento L = N. A expressão despreza termos de ordem superior. Quando ζ = 0, resta apenas o termo proporcional a 1/L.</p>
+    </>
+  )}
+
+  {model === 'purity' && (
+    <>
+      <math display="block">
+        <mi mathvariant="normal">PRZ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+        <mi mathvariant="normal">Tr</mi><mo>(</mo>
+        <msubsup><mover accent="true"><mi>ρ</mi><mo>^</mo></mover><mn>1</mn><mn>2</mn></msubsup>
+        <mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo>
+      </math>
+      <p class="source">TCC, equação (56), p. 33.</p>
+      <p>ρ̂<sub>1</sub> é a matriz densidade reduzida, obtida pelo traço parcial sobre o segundo elétron. Para o estado puro de dois elétrons considerado, pureza unitária indica ausência de emaranhamento. Valores menores indicam emaranhamento.</p>
+    </>
+  )}
+</div>
+
+<style>
+  .equations {
+    padding-inline-start: var(--space-3);
+    border-inline-start: var(--border);
+    overflow-wrap: anywhere;
+  }
+
+  math {
+    max-inline-size: 100%;
+    margin-block: var(--space-4) var(--space-1);
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    color: var(--color-text);
+  }
+
+  .equations .source {
+    margin-block: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  .equations p + p {
+    margin-block-start: var(--space-2);
+  }
+</style>

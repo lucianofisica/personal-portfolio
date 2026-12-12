@@ -68,6 +68,37 @@ export const scientificExperience = [
   },
 ];
 
+export const djangoGirls = {
+  name: 'Django Girls Maceió',
+  training: { year: 2024, edition: '9ª', hours: 12 },
+  student: { year: 2022, hours: 8 },
+};
+
+export const complementaryExperience = [
+  {
+    role: 'Voluntariado nos Grupos de Estudo do Orion',
+    organization: 'Laboratório Orion Pesquisa e Inovação / UFAL',
+    period: 'Fevereiro a junho de 2026 · 80 h',
+    activities: ['Atividade voluntária no Laboratório de Ciência de Dados Aplicada a Cidades Inteligentes.'],
+  },
+  {
+    role: 'Grupo de Estudos em Engenharia de Dados',
+    organization: 'Laboratório Orion / UFAL',
+    period: '2025',
+    activities: ['Formação e estudos em Engenharia de Dados que deram origem ao desenvolvimento colaborativo do Orion MMGD, voltado à exploração de dados públicos da ANEEL sobre geração distribuída de energia.'],
+    links: [
+      { label: 'Laboratório Orion', href: 'https://orion.ufal.br/' },
+      { label: 'Estudo de caso Orion MMGD', href: '/projects/orion-mmgd/' },
+    ],
+  },
+  {
+    role: 'Treinador em workshop',
+    organization: djangoGirls.name,
+    period: `${djangoGirls.training.year} · ${djangoGirls.training.hours} h`,
+    activities: [`${djangoGirls.training.edition} edição do workshop. Participação anterior como aluno em ${djangoGirls.student.year} (${djangoGirls.student.hours} h).`],
+  },
+];
+
 export const programmingLanguages = [
   { name: 'C', level: 'Avançado' },
   { name: 'Fortran 77/90', level: 'Avançado' },
@@ -92,10 +123,15 @@ export const spokenLanguages = [
 
 export const courses = [
   { title: 'CS50-MCZ', institution: 'CESMAC', year: 2024, hours: 120, note: 'Curso do CESMAC baseado no CS50 de Harvard.' },
-  { title: 'Google Cloud Computing Foundations', institution: 'SENAI / Google Cloud', year: 2024, hours: 40 },
+  { title: 'Google Cloud Computing Foundations', institution: 'Google Cloud, em parceria com o SENAI', year: 2024, hours: 40, note: 'Conclusão de quatro cursos.' },
   { title: 'Visualização de Dados', institution: 'MJV School', year: 2023, hours: 18 },
-  { title: 'Programação de Algoritmos Escaláveis', institution: 'Estácio', year: 2023, hours: 264 },
-  { title: 'Automação de Processos (RPA)', institution: 'MJV School', year: 2023, hours: 36 },
+  { title: 'Robotic Process Automation (RPA)', institution: 'MJV School', year: 2023, hours: 36 },
+  { title: 'Nivelamento do Programa Hackers do Bem', institution: 'SENAI-SP', year: 'Conclusão em 2026', hours: 80 },
+];
+
+export const curricularCertificates = [
+  { title: 'Programação de Algoritmos Escaláveis', institution: 'Universidade Estácio de Sá', issued: 2023, hours: 264 },
+  { title: 'Programação para Internet', institution: 'Universidade Estácio de Sá', issued: 2023, hours: 264 },
 ];
 
 export const certificatesRepository = 'https://github.com/lucianofisica/Certificates';

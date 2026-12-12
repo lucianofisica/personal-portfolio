@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import actp from '../assets/profile/actp-2026.webp';
 import drumming from '../assets/profile/drumming.webp';
+import guitar from '../assets/profile/guitar-in-band.webp';
+import ImageExpansionLink from '../components/ImageExpansionLink.astro';
+import { djangoGirls } from '../content/career';
 import { profile } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -16,8 +19,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         {profile.about.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <figure class="story-photo">
-        <Image src={actp} alt="Luciano em frente ao painel da edição de 2026" widths={[320, 560, 840]} sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 35vw, (min-width: 34rem) 30rem, 90vw" loading="lazy" />
+        <ImageExpansionLink href={actp.src} description="Luciano no ACTP 2026">
+          <Image src={actp} alt="Luciano em frente ao painel da edição de 2026" widths={[320, 560, 840]} sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 35vw, (min-width: 34rem) 30rem, 90vw" loading="lazy" />
+        </ImageExpansionLink>
         <figcaption>Advances in Computational and Theoretical Physics (ACTP) 2026, em Maceió, Alagoas.</figcaption>
+        <ImageExpansionLink href={actp.src} description="Luciano no ACTP 2026" />
       </figure>
     </section>
     <section class="content-section prose" aria-labelledby="about-trajectory">
@@ -27,19 +33,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div><dt>{period}</dt><dd>{milestone}</dd></div>
         ))}
       </dl>
+      <p>Em {djangoGirls.training.year}, atuei como treinador na {djangoGirls.training.edition} edição do workshop {djangoGirls.name}, após participar como aluno em {djangoGirls.student.year}.</p>
       <ul class="link-list">
         <li><a class="text-action" href="/resume/">Ver currículo</a></li>
         <li><a class="text-action" href="/projects/">Explorar projetos</a></li>
+        <li><a class="text-action" href="/research/">Conhecer minha pesquisa</a></li>
       </ul>
     </section>
-    <section class="content-section story-layout" aria-labelledby="about-music">
+    <section class="content-section music-section" aria-labelledby="about-music">
       <div class="prose">
         <h2 id="about-music">Além da ciência</h2>
-        <p>Também gosto de música. Tocar bateria é uma das atividades que faço no tempo livre.</p>
+        <p>A música e as artes marciais também fazem parte da minha vida. No tempo livre, gosto de tocar bateria, contrabaixo, guitarra e violão, além de cantar. Já participei de uma banda e também encontro na música uma forma de conectar ciência, arte e criatividade.</p>
+        <p>Pratico judô e taekwondo, atividades que, assim como a música, fazem parte dos meus momentos de lazer, disciplina e bem-estar.</p>
       </div>
-      <figure class="story-photo music-photo">
-        <Image src={drumming} alt="Luciano tocando bateria" widths={[320, 560, 720]} sizes="(min-width: 24rem) 19rem, 90vw" loading="lazy" />
-      </figure>
+      <div class="music-photos">
+        <figure class="story-photo">
+          <ImageExpansionLink href={drumming.src} description="Luciano à bateria com a camisa da ExpoFísica">
+            <Image src={drumming} alt="Luciano à bateria com a camisa azul da ExpoFísica, ao lado de um bebedouro" widths={[320, 640, 960]} sizes="(min-width: 48rem) 30rem, 90vw" loading="lazy" />
+          </ImageExpansionLink>
+          <figcaption>Ao lado da bateria, com a camisa da ExpoFísica.</figcaption>
+          <ImageExpansionLink href={drumming.src} description="Luciano à bateria com a camisa da ExpoFísica" />
+        </figure>
+        <figure class="story-photo guitar-photo">
+          <ImageExpansionLink href={guitar.src} description="Luciano tocando guitarra">
+            <Image src={guitar} alt="Luciano tocando guitarra e olhando para o braço do instrumento" widths={[320, 527]} sizes="(min-width: 48rem) 14rem, 85vw" loading="lazy" />
+          </ImageExpansionLink>
+          <figcaption>Registro da época em que tocava em uma banda.</figcaption>
+          <ImageExpansionLink href={guitar.src} description="Luciano tocando guitarra" />
+        </figure>
+      </div>
     </section>
   </div>
 </BaseLayout>
@@ -78,8 +100,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin: 0;
   }
 
-  .music-photo {
-    max-inline-size: 19rem;
+  .music-photos {
+    display: grid;
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .guitar-photo {
+    max-inline-size: 14rem;
   }
 
   .story-photo img {
@@ -97,6 +125,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   @media (min-width: 48rem) {
+    .music-photos {
+      grid-template-columns: minmax(0, 30rem) minmax(0, 14rem);
+      gap: var(--space-6);
+    }
+
     .story-layout {
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
       gap: clamp(var(--space-6), 4vw, 3rem);

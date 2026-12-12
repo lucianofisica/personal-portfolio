@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ImageExpansionLink from './ImageExpansionLink.astro';
+
+interface Props {
+  number: number | string;
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+}
+
+const { number, image, alt, caption } = Astro.props;
+---
+
+<figure>
+  <div class="figure-panel">
+    <ImageExpansionLink href={image.src} description={`Figura ${number}. ${caption}`}>
+      <Image src={image} alt={alt} format="png" widths={[360, 720]} sizes="(min-width: 64rem) 22rem, (min-width: 52rem) 38vw, (min-width: 24rem) 22rem, 90vw" loading="lazy" />
+    </ImageExpansionLink>
+  </div>
+  <figcaption>
+    <strong>Figura {number}.</strong> {caption}
+    <small><slot /></small>
+  </figcaption>
+  <ImageExpansionLink href={image.src} description={`Figura ${number}. ${caption}`} />
+</figure>
+
+<style>
+  figure {
+    min-inline-size: 0;
+    inline-size: min(100%, 22rem);
+    margin: 0;
+  }
+
+  .figure-panel {
+    padding: var(--space-2);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: white;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  small {
+    display: block;
+    margin-block-start: var(--space-1);
+  }
+</style>

@@ -4,9 +4,19 @@
 
 Edite `src/content/profile.ts` para atualizar nome, localização, apresentações, formação, interesses e links profissionais e acadêmicos. Atualize o campo `email` para alterar o `mailto:` nas páginas. Na formação, mantenha instituição, período, situação e previsão de conclusão quando aplicável. Área, tese e dissertação são opcionais. Cadastre apenas destinos confirmados com rótulo descritivo.
 
-Edite `src/content/career.ts` para atualizar experiências profissionais e científicas, competências, idiomas e cursos. Use períodos explícitos para vínculos simultâneos e mantenha as atividades verificáveis. No Currículo, liste os vínculos ativos antes dos encerrados. Diferencie níveis autodeclarados, prática em projetos e conhecimentos em desenvolvimento. Para cadastrar um curso, informe título, instituição, ano e carga horária. Use a nota opcional para esclarecer a origem da formação.
+Edite `src/content/career.ts` para atualizar experiências profissionais, científicas e complementares, competências, idiomas e cursos. Use períodos explícitos para vínculos simultâneos e mantenha as atividades verificáveis. No Currículo, liste os vínculos ativos antes dos encerrados. Diferencie níveis autodeclarados, prática em projetos e conhecimentos em desenvolvimento. Para cadastrar uma formação complementar, informe título, instituição, ano e carga horária. Registre certificações intermediárias pela data de emissão e esclareça cargas curriculares compartilhadas. Mantenha voluntariado e treinamento comunitário separados de experiência profissional.
 
-A Home resume identidade e interesses e dá acesso a Projetos e Currículo. Sobre mim reúne a narrativa, os marcos acadêmicos e as fotos. Currículo concentra as informações profissionais e acadêmicas detalhadas. Projetos reúne catálogo e estudos de caso, Contato oferece canais de comunicação e Central de links organiza os perfis externos. A produção científica detalhada fica para a futura página Pesquisa.
+A Home resume identidade e interesses e dá acesso a Projetos e Currículo. Sobre mim reúne a narrativa, os marcos acadêmicos e as fotos. Currículo concentra as informações profissionais e acadêmicas detalhadas. Projetos reúne catálogo e estudos de caso, Contato oferece canais de comunicação e Central de links organiza os perfis externos. Pesquisa apresenta os resultados e métodos científicos com níveis de leitura acessível e técnico.
+
+## Conteúdo científico
+
+Edite `src/content/academic.ts` para atualizar dados do grupo, publicações, trabalhos acadêmicos, eixos, métodos e eventos. Mantenha as publicações e os trabalhos em ordem cronológica inversa. Preserve a ordem de autoria, o DOI, o ano bibliográfico e a data de publicação online quando forem diferentes. Consulte os documentos acadêmicos para datas de defesa e mantenha-as distintas das datas administrativas no currículo.
+
+Na linha do tempo, agrupe papéis do mesmo evento. Distinga participação, organização, autoria de trabalho apresentado e apresentação individual. Indique oral ou pôster somente quando a evidência identificar a modalidade. Use texto para sintetizar os comprovantes e mantenha os originais, identificadores e o registro de organização no acervo privado. Revise a privacidade do repositório externo Certificates antes do lançamento público.
+
+As figuras permitidas entram em `src/assets/research/`, com texto alternativo, legenda, origem, licença e indicação de alterações. Confira eixos, escalas e rótulos na resolução original. Mantenha os PDFs acadêmicos e os derivados em revisão fora dos ativos do site até a autorização pertinente. O artigo de 2026 tem licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com a ressalva de créditos de terceiros na [página oficial](https://link.springer.com/article/10.1007/s11071-026-12633-2#rightslink). O proprietário confirmou os direitos de reutilização pública do recorte autoral da Figura 5 do artigo de 2023. Preserve o crédito e o [DOI](https://doi.org/10.1007/s11071-022-08170-3). Para outros materiais ou para a versão editorial, confira a autorização aplicável.
+
+Referências do TIQNano e do orientador: [página do grupo](https://sites.google.com/site/wandearley/pesquisa/tiqnano), [página pessoal](https://sites.google.com/site/wandearley), [perfil institucional na UFAL](https://sigaa.sig.ufal.br/sigaa/public/docente/portal.jsf?siape=2657132) e [Instagram do grupo](https://www.instagram.com/tiqnano.ufal/). A denominação expandida, a condição de integrante e o responsável foram confirmados pelo proprietário. O SIGAA confirma o vínculo do orientador com o Instituto de Física. A página do grupo está em construção.
 
 ## Fotografia e currículo
 
@@ -37,5 +47,9 @@ A Content Collection valida os metadados no build. O catálogo lê a coleção, 
 Ao adotar uma nova marca, edite `title` e, se necessário, `subtitle` e `description`. Preserve o nome do arquivo Markdown, que define o slug, e atualize `repository` apenas se o endereço oficial mudar. O título provisório, o slug e o repositório são independentes.
 
 ## Imagens e arquivos
+
+O `BaseLayout.astro` inclui um único Lightbox. Em páginas Astro, envolva a miniatura de conteúdo com `ImageExpansionLink.astro` e aponte seu `href` para o arquivo integral aprovado. Sem conteúdo no slot, o componente gera a ação textual “Ampliar imagem”. Use `figure` e `figcaption` quando houver legenda ou crédito, pois o diálogo também os exibe. Deixe logotipos e imagens decorativas fora desse padrão.
+
+Em estudos de caso Markdown, vincule as imagens de conteúdo ao arquivo integral, por exemplo `[![Descrição informativa](/images/projeto.webp)](/images/projeto.webp)`. O contêiner do estudo já usa `data-image-lightbox-content`. Reutilize essa marcação no Technical Blog e no Computational Lab quando renderizarem conteúdo Markdown com imagens. O link continua funcional com JavaScript desabilitado.
 
 Adicione imagens públicas autorizadas em `public/images/` quando houver material real. No estudo de caso, use Markdown, como `![Descrição informativa da imagem](/images/nome-do-projeto.png)`. Revise direitos de uso e metadados de privacidade antes de adicionar imagens, PDFs ou outros arquivos. Use links internos a partir da raiz e mantenha o catálogo utilizável sem imagens.

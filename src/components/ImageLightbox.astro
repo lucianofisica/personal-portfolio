@@ -1,0 +1,167 @@
+<dialog id="image-lightbox" aria-label="Imagem ampliada">
+  <div class="lightbox-controls">
+    <button type="button" data-original-size-toggle aria-pressed="false">Tamanho original</button>
+    <button type="button" data-lightbox-close aria-label="Fechar imagem ampliada" autofocus>×</button>
+  </div>
+  <figure>
+    <div class="lightbox-frame" role="region" aria-label="Área da imagem">
+      <img alt="" />
+    </div>
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#image-lightbox');
+  const image = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('figcaption');
+  const frame = dialog?.querySelector<HTMLElement>('.lightbox-frame');
+  const sizeToggle = dialog?.querySelector<HTMLButtonElement>('[data-original-size-toggle]');
+
+  if (dialog && image && caption && frame && sizeToggle && typeof dialog.showModal === 'function') {
+    let opener: HTMLAnchorElement | undefined;
+    let scrollPosition = { x: 0, y: 0 };
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-image-expansion], [data-image-lightbox-content] a[href]')) {
+      if (!link.hasAttribute('data-image-expansion')) {
+        const thumbnail = link.querySelector('img[alt]:not([alt=""])');
+        if (!thumbnail || !/\.(?:png|jpe?g|webp|avif|gif|svg)$/i.test(new URL(link.href).pathname)) continue;
+      }
+
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        const figure = link.closest('figure');
+        const preview = link.querySelector('img') ?? figure?.querySelector('img');
+        const sourceCaption = figure?.querySelector('figcaption');
+        if (!preview) return;
+
+        event.preventDefault();
+        opener = link;
+        scrollPosition = { x: window.scrollX, y: window.scrollY };
+        image.alt = preview.alt;
+        image.src = link.href;
+        caption.replaceChildren(...Array.from(sourceCaption?.childNodes ?? [], (node) => node.cloneNode(true)));
+        caption.hidden = !sourceCaption;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    }
+
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || (event.target === frame && !dialog.hasAttribute('data-original-size'))) dialog.close();
+    });
+
+    sizeToggle.addEventListener('click', () => {
+      const originalSize = dialog.toggleAttribute('data-original-size');
+      sizeToggle.setAttribute('aria-pressed', String(originalSize));
+      if (originalSize) frame.tabIndex = 0;
+      else frame.removeAttribute('tabindex');
+      frame.scrollTo(0, 0);
+    });
+
+    dialog.addEventListener('close', () => {
+      dialog.removeAttribute('data-original-size');
+      sizeToggle.setAttribute('aria-pressed', 'false');
+      frame.removeAttribute('tabindex');
+      image.removeAttribute('src');
+      opener?.focus({ preventScroll: true });
+      window.scrollTo(scrollPosition.x, scrollPosition.y);
+    });
+  }
+</script>
+
+<style>
+  :global(html:has(#image-lightbox[open])),
+  :global(html:has(#image-lightbox[open]) body) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  dialog {
+    box-sizing: border-box;
+    inline-size: min(72rem, 100% - 2 * var(--space-3));
+    max-block-size: calc(100dvh - 2 * var(--space-3));
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 78%);
+  }
+
+  .lightbox-controls {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+  }
+
+  button {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    font: inherit;
+  }
+
+  button[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  [data-lightbox-close] {
+    font-size: var(--text-lead);
+  }
+
+  :is(button, .lightbox-frame):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  figure {
+    margin: 0;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .lightbox-frame {
+    overflow: auto;
+    max-block-size: 62dvh;
+    overscroll-behavior: contain;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 62dvh;
+    margin-inline: auto;
+  }
+
+  [data-original-size] img {
+    max-inline-size: none;
+    max-block-size: none;
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2);
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Header from '../components/Header.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 import { profile } from '../content/profile';
 import '../styles/global.css';
 
@@ -60,5 +61,6 @@ const canonical = !noIndex && Astro.site ? new URL(pathname, Astro.site).href : 
         </nav>
       </div>
     </footer>
+    <ImageLightbox />
   </body>
 </html>

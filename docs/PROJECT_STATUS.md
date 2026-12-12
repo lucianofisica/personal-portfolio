@@ -1,8 +1,8 @@
 # Estado do projeto
 
-## Fase 3C — Project Case Studies
+## Fase 4B — Academic Profile Implementation, concluída e aprovada
 
-**Atualizado em 11/12/2026.** Versão `0.1.0`, com perfil profissional, materiais aprovados e cinco estudos de caso. A branch principal do [repositório público oficial](https://github.com/lucianofisica/personal-portfolio) é `main`. A política de versionamento está em [AGENTS.md](../AGENTS.md#versionamento).
+Versão `0.1.0`, com perfil profissional, materiais aprovados e cinco estudos de caso. A branch principal do [repositório público oficial](https://github.com/lucianofisica/personal-portfolio) é `main`. A política de versionamento está em [AGENTS.md](../AGENTS.md#versionamento).
 
 ## Implementado
 
@@ -87,4 +87,15 @@ Na finalização da Fase 3B, uma nova consulta com `npm audit` reportou os mesmo
 
 - Confirmar a ativação e a data de vencimento no painel do Registro.br.
 - Acompanhar os alertas moderados de dependências e manter a revisão de privacidade prevista para a publicação do site.
-- A definição das quatro marcas provisórias permanece em avaliação. A Fase 4 e a produção científica detalhada aguardam autorização.
+- A definição das quatro marcas provisórias permanece em avaliação.
+- Confirmar as URLs institucionais da tese e da dissertação. A divulgação da fotografia coletiva de 2024 depende das autorizações das pessoas retratadas.
+- Confirmar o certificado e a denominação oficial da atividade de Engenharia de Dados de 2025. Incorporar as novas atividades em uma revisão futura dos currículos PDF.
+- Revisar a privacidade do repositório externo de certificados antes do lançamento. A Fase 5 — Interactive Portfolio é a próxima etapa e aguarda autorização.
+
+## Entrega da Fase 4B
+
+- Pesquisa reúne trajetória científica, TIQNano, artigos de 2023 e 2026, tese, dissertação, TCC, eventos e perfis acadêmicos. Os métodos e resultados ficam visíveis e incluem seis equações em MathML verificadas nas fontes.
+- A seção de extensão universitária e divulgação científica distingue atuação na ExpoFísica, edições certificadas e registros fotográficos. O currículo HTML inclui formação complementar, certificações intermediárias e experiências com o Laboratório Orion e o Django Girls. As duas certificações da Estácio compartilham 88 h. Os PDFs aprovados foram preservados.
+- O Lightbox global usa um diálogo nativo no layout comum. Exibe imagens integrais com legenda e crédito, restaura foco e rolagem ao fechar e mantém os links diretos como fallback sem JavaScript.
+- O proprietário confirmou expressamente os direitos e autorizou a reutilização pública da Figura 5 do artigo de 2023. Pesquisa usa o recorte autoral de 664 × 243 px, com legenda em português e crédito. Originais privados, PDFs acadêmicos e demais materiais sem autorização permanecem fora do repositório.
+- A revisão anterior conferiu 13 rotas, 52 combinações de rota e largura, os três temas, seis equações e 48 ciclos do Lightbox em Pesquisa. A validação de encerramento confirmou a verificação de tipos e o build estático.

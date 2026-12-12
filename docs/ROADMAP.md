@@ -12,12 +12,13 @@ Ordem aprovada pela Atualização de Arquitetura 001, com estratégia de produç
 | 3A — Professional Content Planning | Organizar e revisar informações, documentos e ativos profissionais que poderão ser publicados. |
 | 3B — Professional Profile Implementation | Concluída. Perfil, trajetória, fotografias aprovadas, currículo HTML e duas versões em PDF. |
 | 3C — Project Case Studies | Cinco estudos de caso, três destaques e acesso aos projetos pelo currículo HTML. |
-| 4 — Academic Profile | Pesquisa, publicações, tese, dissertação e perfis acadêmicos. |
-| 5 — Interactive Portfolio | Filtros, gráficos e integração automatizada com a API do GitHub conforme as necessidades. |
+| 4A — Academic Content Planning | Auditoria dos materiais acadêmicos e planejamento concluídos. |
+| 4B — Academic Profile Implementation | Concluída e aprovada. Pesquisa, produção científica, extensão, currículo HTML, MathML e Lightbox global. |
+| 5 — Interactive Portfolio | Próxima etapa, aguardando autorização. Filtros, gráficos e integração automatizada com a API do GitHub conforme as necessidades. |
 | 6 — Internationalization | Versões em inglês e navegação entre equivalentes, preservando as URLs em português. |
 | 7 — Production Release | Revisão de qualidade e privacidade, CI/CD com GitHub, publicação estática na Cloudflare e configuração de DNS do domínio oficial mediante autorização. |
 | 8 — Technical Blog | Artigos técnicos, recursos editoriais e RSS conforme o conteúdo. |
 | 9 — Computational Lab | Primeiro experimento interativo com explicação, validação numérica e avaliação de desempenho. |
 | Evolução contínua | Novos conteúdos, experimentos e ajustes de qualidade. |
 
-O catálogo reúne Tio Lu PhD, Orion MMGD, Supermarket App, Planilhas Automatizadas e Personal Portfolio. Os quatro primeiros títulos são provisórios. A Fase 4 aguarda autorização.
+O catálogo reúne Tio Lu PhD, Orion MMGD, Supermarket App, Planilhas Automatizadas e Personal Portfolio. Os quatro primeiros títulos são provisórios.

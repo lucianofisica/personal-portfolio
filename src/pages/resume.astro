@@ -2,7 +2,7 @@
 import EducationList from '../components/EducationList.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
-import { certificatesRepository, courses, professionalExperience, programmingLanguages, scientificExperience, skillGroups, spokenLanguages } from '../content/career';
+import { certificatesRepository, complementaryExperience, courses, curricularCertificates, professionalExperience, programmingLanguages, scientificExperience, skillGroups, spokenLanguages } from '../content/career';
 import { profile } from '../content/profile';
 import { getProjects } from '../content/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -39,6 +39,11 @@ const featuredProjects = (await getProjects()).filter(({ data }) => data.feature
         <section class="content-section" aria-labelledby="resume-scientific">
           <h2 id="resume-scientific">Experiência científica</h2>
           <ExperienceList entries={scientificExperience} />
+          <a class="text-action" href="/research/">Publicações e trajetória científica</a>
+        </section>
+        <section class="content-section" aria-labelledby="resume-complementary">
+          <h2 id="resume-complementary">Experiências complementares</h2>
+          <ExperienceList entries={complementaryExperience} />
         </section>
         <section class="content-section" aria-labelledby="resume-education">
           <h2 id="resume-education">Formação acadêmica</h2>
@@ -66,10 +71,16 @@ const featuredProjects = (await getProjects()).filter(({ data }) => data.feature
           </dl>
         </section>
         <section class="content-section" aria-labelledby="resume-courses">
-          <h2 id="resume-courses">Cursos e certificações</h2>
+          <h2 id="resume-courses">Formação complementar</h2>
           <ul class="course-list">
             {courses.map(({ title, institution, year, hours, note }) => (
               <li><strong>{title}</strong><p>{institution} · {year} · {hours} h</p>{note && <p>{note}</p>}</li>
+            ))}
+          </ul>
+          <h3>Certificações intermediárias curriculares</h3>
+          <ul class="course-list">
+            {curricularCertificates.map(({ title, institution, issued, hours }) => (
+              <li><strong>{title}</strong><p>{institution} · Emissão em {issued} · {hours} h curriculares</p></li>
             ))}
           </ul>
           <a class="text-action" href={certificatesRepository}>Repositório de certificados <span aria-hidden="true">↗</span></a>

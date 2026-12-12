@@ -20,6 +20,8 @@ repository: https://github.com/lucianofisica/OrionProjetoEstudo-MMGD
 
 ## Contexto e coautoria
 
+O projeto surgiu em 2025, durante minha participação no Grupo de Estudos em Engenharia de Dados do [Laboratório Orion](https://orion.ufal.br/), vinculado à Universidade Federal de Alagoas (UFAL). Desenvolvido de forma colaborativa, o projeto busca aplicar conhecimentos de Engenharia de Dados à exploração e ao processamento de dados públicos sobre geração distribuída de energia no Brasil.
+
 Luciano Júnior e Magno Hortêncio são coautores deste projeto educacional. O estudo começou com dados fictícios e evoluiu para registros públicos da ANEEL sobre micro e minigeração distribuída de energia, com foco na geração solar fotovoltaica distribuída no Brasil. O objetivo é tornar reproduzíveis a ingestão, o armazenamento, o tratamento e a análise desses dados.
 
 ## Implementado

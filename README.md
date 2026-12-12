@@ -23,7 +23,9 @@ Abra o endereço indicado no terminal após iniciar `dev` ou `preview`. Para a p
 
 Se um servidor de desenvolvimento aberto antes da configuração da coleção mostrar o catálogo vazio, encerre essa instância no terminal e inicie `npm.cmd run dev` na pasta do projeto. A inicialização sincroniza a coleção.
 
-O portfólio inclui Home, Sobre mim, catálogo com cinco estudos de caso, Currículo, Contato e Central de links, com temas Sistema, Claro e Escuro. Consulte o [guia de conteúdo](docs/CONTENT_GUIDELINES.md) para editar o perfil ou adicionar projetos. O endereço padrão de desenvolvimento é `http://localhost:4321`.
+O portfólio inclui Home, Sobre mim, catálogo com cinco estudos de caso, Pesquisa, Currículo, Contato e Central de links, com temas Sistema, Claro e Escuro. Consulte o [guia de conteúdo](docs/CONTENT_GUIDELINES.md) para editar o perfil ou adicionar projetos. O endereço padrão de desenvolvimento é `http://localhost:4321`.
+
+A Fase 4B está concluída e aprovada. Pesquisa apresenta a produção científica, os trabalhos acadêmicos, a extensão universitária e equações em MathML. As imagens de conteúdo usam o Lightbox global. A próxima etapa prevista é a Fase 5 — Interactive Portfolio.
 
 Na página `/resume/`, o currículo HTML oferece impressão em A4 e downloads em PDF. A versão compacta é voltada a tecnologia e dados. A completa reúne a trajetória profissional, acadêmica, científica e docente.
 

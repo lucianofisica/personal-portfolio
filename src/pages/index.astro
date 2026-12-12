@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/profile/profile.webp';
+import ImageExpansionLink from '../components/ImageExpansionLink.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import ProjectSummary from '../components/ProjectSummary.astro';
 import { profile } from '../content/profile';
@@ -23,18 +24,22 @@ const featuredProjects = (await getProjects()).filter(({ data }) => data.feature
       </ul>
       <div class="hero-links">
         <ProfileLinks quiet />
-        <a class="text-action" href="/links/#academic-profiles">Perfis acadêmicos</a>
+        <a class="text-action" href="/research/">Minha pesquisa</a>
       </div>
     </div>
-    <Image
-      class="hero-portrait"
-      src={portrait}
-      alt="Luciano J. R. B. Júnior sorrindo ao ar livre, com camisa social"
-      widths={[320, 560, 840]}
-      sizes="(min-width: 64rem) 20rem, (min-width: 48rem) 25vw, (min-width: 20rem) 17rem, 90vw"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <figure class="hero-portrait">
+      <ImageExpansionLink href={portrait.src} description="Retrato de Luciano ao ar livre">
+        <Image
+          src={portrait}
+          alt="Luciano J. R. B. Júnior sorrindo ao ar livre, com camisa social"
+          widths={[320, 560, 840]}
+          sizes="(min-width: 64rem) 20rem, (min-width: 48rem) 25vw, (min-width: 20rem) 17rem, 90vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </ImageExpansionLink>
+      <ImageExpansionLink href={portrait.src} description="Retrato de Luciano ao ar livre" />
+    </figure>
   </div>
   {featuredProjects.length > 0 && (
     <section class="container page-section" aria-labelledby="featured-title">
@@ -69,8 +74,13 @@ const featuredProjects = (await getProjects()).filter(({ data }) => data.feature
   }
 
   .hero-portrait {
-    display: block;
+    margin: 0;
     inline-size: min(100%, 17rem);
+  }
+
+  .hero-portrait img {
+    display: block;
+    inline-size: 100%;
     block-size: auto;
     border: var(--border);
     border-radius: var(--radius);

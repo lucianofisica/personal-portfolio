@@ -1,6 +1,6 @@
 ---
 interface Props {
-  entries: { role: string; organization: string; location?: string; period: string; activities: string[] }[];
+  entries: { role: string; organization: string; location?: string; period: string; activities: string[]; links?: { label: string; href: string }[] }[];
   compact?: boolean;
 }
 
@@ -8,11 +8,12 @@ const { entries, compact = false } = Astro.props;
 ---
 
 <ul class="experience-list">
-  {entries.map(({ role, organization, location, period, activities }) => (
+  {entries.map(({ role, organization, location, period, activities, links }) => (
     <li>
       <h3>{role} · {organization}</h3>
       <p>{period}{location && ` · ${location}`}</p>
       {!compact && <ul class="activities">{activities.map((activity) => <li>{activity}</li>)}</ul>}
+      {links && <ul class="link-list">{links.map(({ label, href }) => <li><a class="text-action" href={href}>{label}</a></li>)}</ul>}
     </li>
   ))}
 </ul>
