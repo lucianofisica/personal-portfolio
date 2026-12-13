@@ -28,7 +28,7 @@ O portfólio inclui Home, Sobre mim, catálogo com cinco estudos de caso, Pesqui
 
 As Fases 6A e 6B estão concluídas e aprovadas. A internacionalização nativa do Astro oferece 12 pares de páginas indexáveis, com português brasileiro na raiz e inglês em `/en/`, além de duas páginas de erro. O seletor mantém a página equivalente e a preferência de tema. A próxima etapa prevista é a Fase 7 — Production Release. [Gerenciamento de conteúdo bilíngue](docs/CONTENT_GUIDELINES.md#conteúdo-bilíngue)
 
-Na página `/resume/`, o currículo HTML oferece impressão em A4 e downloads em PDF. A versão compacta é voltada a tecnologia e dados. A completa reúne a trajetória profissional, acadêmica, científica e docente.
+As páginas `/resume/` e `/en/resume/` oferecem o currículo HTML completo, impressão em A4 e um PDF compacto de Perfil Geral no idioma da página.
 
 A URL oficial do domínio registrado está em `astro.config.mjs`. O desenvolvimento e a prévia servem os arquivos localmente e independem do domínio, do DNS e da Cloudflare.
 

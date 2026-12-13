@@ -19,7 +19,7 @@ Para cada projeto em `src/content/projects/`, crie uma tradução em `src/conten
 
 O layout gera canonical próprio e alternates recíprocos para PT-BR e EN. O `x-default` usa o equivalente em português. Mantenha as duas páginas de erro fora do futuro sitemap. O Astro estático usa `/404.html` como fallback e oferece `/en/404/` como página inglesa de apoio. A regra da hospedagem para devolver a página inglesa com status HTTP 404 sob `/en/` fica para a Fase 7.
 
-Os downloads atuais são os PDFs aprovados em português. Identifique o idioma na versão inglesa do currículo. A revisão das duas versões em português e a criação e aprovação do Compact Resume e do Full CV em inglês ficam para uma entrega futura.
+Cada versão do currículo HTML oferece um único PDF compacto de Perfil Geral em seu idioma. Preserve as URLs dos downloads.
 
 ## Perfil e links profissionais
 
@@ -43,7 +43,11 @@ Referências do TIQNano e do orientador: [página do grupo](https://sites.google
 
 Mantenha os originais no diretório privado de materiais, fora do repositório. Para atualizar uma fotografia, prepare uma cópia WebP e revise o enquadramento, o fundo, rostos de terceiros e qualquer identificação visível. Remova EXIF, XMP e dados de localização antes de copiar o arquivo para `src/assets/profile/`. As páginas usam `Image` de `astro:assets` com dimensões intrínsecas, textos alternativos e variantes responsivas. O retrato da Home tem carregamento imediato e as fotos narrativas de Sobre mim têm carregamento tardio. Revise a aparência e a privacidade em uma prévia local antes de versionar os arquivos e a implementação dependente.
 
-O currículo HTML em `/resume/` usa os dados do perfil e de carreira e oferece impressão nativa e downloads. Os dois PDFs públicos ficam em `public/resume/`. Consulte o FULL para conferir os fatos e o ZIP para organizar a versão orientada a tecnologia e dados. Compare cargos, datas e atividades com o perfil online e leve divergências ao proprietário. Gere as novas cópias em um diretório de revisão fora do repositório, confirme julho de 2027, use somente o e-mail público autorizado e retire contatos privados. Revise todas as páginas, o texto selecionável, os links e os metadados. Após a aprovação específica de cada revisão, substitua apenas o PDF correspondente e preserve o endereço de download. Os documentos Word originais permanecem no diretório privado.
+O currículo HTML completo usa os dados do perfil e de carreira e oferece impressão nativa. Os dois PDFs públicos em `public/resume/` são os modelos compactos de Perfil Geral vindos do gerador privado. O cabeçalho combina a titulação e o direcionamento profissional pretendido em um único subtítulo localizado. O resumo e a formação mantêm a graduação em Engenharia de Software em andamento, com previsão de conclusão em julho de 2027.
+
+Gere e valide novas cópias no gerador privado. Revise o texto selecionável, as páginas, os links, os metadados e o contato público autorizado. Compare o SHA-256 ao promover os dois PDFs e preserve o endereço de cada download. Os originais Word e as duas versões portuguesas anteriores ficam no acervo privado. Os PDFs anteriores estão em `curriculum/archive/phase-7a3/`, relativo à raiz do acervo. As outras versões, o código do gerador e o painel ficam fora do repositório e do build público.
+
+Os links para o repositório externo de certificados foram retirados enquanto a revisão de privacidade estiver pendente. A retirada dos links não elimina eventuais exposições no repositório externo nem no histórico Git.
 
 ## Adicionar um projeto
 

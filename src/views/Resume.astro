@@ -11,7 +11,8 @@ import { useLocale } from '../i18n/locale';
 const { t, local, english } = useLocale(Astro.currentLocale);
 
 const profile = getProfile(english);
-const { certificatesRepository, complementaryExperience, courses, curricularCertificates, professionalExperience, programmingLanguages, scientificExperience, skillGroups, spokenLanguages } = getCareer(english);
+const { complementaryExperience, courses, curricularCertificates, professionalExperience, programmingLanguages, scientificExperience, skillGroups, spokenLanguages } = getCareer(english);
+const resumePdf = english ? '/resume/luciano-junior-resume-compact-en.pdf' : '/resume/luciano-junior-resume-compact-pt-br.pdf';
 const featuredProjects = (await getProjects(english)).filter(({ data }) => data.featured);
 ---
 
@@ -25,12 +26,8 @@ const featuredProjects = (await getProjects(english)).filter(({ data }) => data.
       <h2 id="resume-formats">{t("Downloads e impressão", "Downloads and printing")}</h2>
       <ul class="link-list resume-downloads">
         <li>
-          <a class="text-action" href="/resume/luciano-junior-resume-compact-pt-br.pdf" hreflang={english ? "pt-BR" : undefined} download>{t("Baixar currículo compacto (PDF)", "Compact Resume (Brazilian Portuguese PDF)")}</a>
-          <p>{t("Para oportunidades em tecnologia e dados.", "For opportunities in technology and data.")}</p>
-        </li>
-        <li>
-          <a class="text-action" href="/resume/luciano-junior-resume-full-pt-br.pdf" hreflang={english ? "pt-BR" : undefined} download>{t("Baixar currículo completo (PDF)", "Full CV (Brazilian Portuguese PDF)")}</a>
-          <p>{t("Trajetória profissional, acadêmica, científica e docente.", "Professional, academic, research, and teaching experience.")}</p>
+          <a class="text-action" href={resumePdf} hreflang={english ? 'en' : 'pt-BR'} download>{t("Baixar currículo (PDF)", "Download resume (PDF)")}</a>
+          <p>{t("Para oportunidades em dados, computação científica e engenharia de software.", "For opportunities in data, scientific computing and software engineering.")}</p>
         </li>
       </ul>
       <button class="outline-link print-action" type="button" hidden>{t("Imprimir currículo online", "Print online resume")}</button>
@@ -88,7 +85,6 @@ const featuredProjects = (await getProjects(english)).filter(({ data }) => data.
               <li><strong>{title}</strong><p>{institution} · {t('Emissão em', 'Issued in')} {issued} · {hours} {t('h curriculares', 'curriculum hours')}</p></li>
             ))}
           </ul>
-          <a class="text-action" href={certificatesRepository}>{t('Repositório de certificados', 'Certificate repository')} <span aria-hidden="true">↗</span></a>
         </section>
         <section class="content-section" aria-labelledby="resume-languages">
           <h2 id="resume-languages">{t("Idiomas", "Languages")}</h2>

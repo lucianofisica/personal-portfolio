@@ -133,5 +133,3 @@ export const curricularCertificates = [
   { title: 'Programação de Algoritmos Escaláveis', institution: 'Universidade Estácio de Sá', issued: 2023, hours: 264 },
   { title: 'Programação para Internet', institution: 'Universidade Estácio de Sá', issued: 2023, hours: 264 },
 ];
-
-export const certificatesRepository = 'https://github.com/lucianofisica/Certificates';

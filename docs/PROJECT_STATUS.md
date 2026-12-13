@@ -120,3 +120,14 @@ As Fases 6A e 6B estão concluídas e aprovadas visual e editorialmente. O rotea
 - No Chrome, a prévia confirmou os 12 pares, os links nos dois idiomas, os metadados de SEO, as páginas de erro e a troca com e sem JavaScript. Foram conferidas 96 combinações de rota e largura (320, 390, 768 e 1440 px), além dos três temas, navegação por teclado, âncoras, filtros, Lightbox, detalhes de eventos e estilos de impressão. As seis equações usam a mesma marcação MathML, e as sete figuras usam os mesmos arquivos nos dois idiomas.
 - O snapshot e os dois PDFs aprovados mantêm seus hashes. Os downloads em inglês informam que os arquivos estão em português. A atualização dos PDFs em português e a criação e aprovação das duas versões inglesas ficam pendentes.
 - `/404.html` é o fallback estático. A página inglesa de apoio em `/en/404/` já existe, e o tratamento HTTP localizado na hospedagem fica para a Fase 7.
+
+## Fase 7A.3 — Currículos públicos aprovados
+
+O gerador isolado usa um único subtítulo localizado por variante, com a titulação e o direcionamento profissional. A graduação em Engenharia de Software em andamento segue no resumo e na formação. Cada página de currículo oferece o compacto de Perfil Geral no mesmo idioma, além do HTML completo e da impressão. As demais variantes e seus HTMLs continuam no gerador privado.
+
+As duas versões portuguesas anteriores estão no acervo privado em `curriculum/archive/phase-7a3/`, com os SHA-256 de origem preservados. O PDF completo foi retirado do build. Os links públicos para o repositório externo de certificados foram retirados nos dois idiomas. A revisão de privacidade desse repositório permanece pendente, e a retirada dos links não elimina exposições no repositório externo nem no histórico Git.
+
+O proprietário aprovou os currículos, a promoção e a interface, concluindo a Fase 7A.3. O painel usa o rótulo Perfil geral e permanece restrito ao loopback. A hospedagem privada protegida por Cloudflare Access depende de autorização futura.
+
+- As 12 variantes privadas ficaram com duas páginas A4. A validação confirmou subtítulos, correspondência HTML/PDF e downloads pelo painel.
+- `npm.cmd run check` passou sem diagnósticos e `npm.cmd run build` gerou 26 páginas estáticas. Os cinco testes da integração com GitHub passaram. Na prévia, os dois downloads por teclado retornaram os mesmos SHA-256 do gerador e o endereço anterior do PDF completo retornou HTTP 404. A impressão, a troca de idioma com persistência de tema e quatro larguras de tela nos três temas foram verificadas.
