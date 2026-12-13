@@ -18,7 +18,7 @@ Ordem aprovada pela Atualização de Arquitetura 001, com estratégia de produç
 | 5B — Interactive Portfolio Implementation | Concluída e aprovada. Filtro por área, composição das linguagens e metadados públicos do GitHub com snapshot versionado e atualização manual. |
 | 6A — Internationalization Planning | Planejamento concluído e aprovado. |
 | 6B — Internationalization Implementation | Concluída e aprovada. As versões em inglês ficam sob `/en/`, com navegação entre equivalentes e preservação das URLs em português. |
-| 7 — Production Release | Próxima etapa prevista. Revisão de qualidade e privacidade, CI/CD com GitHub, automação de atualização do snapshot, tratamento HTTP 404 localizado, publicação estática na Cloudflare e configuração de DNS mediante autorização. |
+| 7 — Production Release | Currículos da Fase 7A.3 concluídos. Arquitetura da Fase 7B e preparação local da Fase 7C.1 aprovadas. Publicação, validação de DNS, HTTPS, headers e HTTP 404 localizado e automação do snapshot permanecem pendentes. [Plano de publicação](DEPLOYMENT_PLAN.md) |
 | 8 — Technical Blog | Artigos técnicos, recursos editoriais e RSS conforme o conteúdo. |
 | 9 — Computational Lab | Primeiro experimento interativo com explicação, validação numérica e avaliação de desempenho. |
 | Evolução contínua | Novos conteúdos, experimentos e ajustes de qualidade. |

@@ -131,3 +131,10 @@ O proprietário aprovou os currículos, a promoção e a interface, concluindo a
 
 - As 12 variantes privadas ficaram com duas páginas A4. A validação confirmou subtítulos, correspondência HTML/PDF e downloads pelo painel.
 - `npm.cmd run check` passou sem diagnósticos e `npm.cmd run build` gerou 26 páginas estáticas. Os cinco testes da integração com GitHub passaram. Na prévia, os dois downloads por teclado retornaram os mesmos SHA-256 do gerador e o endereço anterior do PDF completo retornou HTTP 404. A impressão, a troca de idioma com persistência de tema e quatro larguras de tela nos três temas foram verificadas.
+
+## Fases 7B e 7C.1 — Arquitetura e preparação local aprovadas
+
+- A Fase 7B foi aprovada com dois Workers independentes de Static Assets, Workers Builds no portfólio público e publicação manual do painel privado protegido por Cloudflare Access e MFA. O [plano de publicação](DEPLOYMENT_PLAN.md) reúne a configuração, os comandos e a sequência de validação.
+- A Fase 7C.1 preparou o Wrangler público sem domínio vinculado, o `_headers` e a geração pós-build do fallback inglês, sitemap e robots. O build preserva as 26 páginas e os PDFs públicos existentes, com um HTML auxiliar para o fallback inglês. O sitemap contém somente as 24 URLs canônicas.
+- `npm.cmd run check`, os cinco testes da integração GitHub e `npm.cmd run build` passaram. Os dois PDFs são idênticos aos do commit de referência. A prévia do Astro respondeu 200 às rotas válidas testadas e 404 a páginas e arquivos inexistentes, usando o fallback português também sob `/en/`. No Chrome foram conferidos navegação bilíngue, filtro, tema, Lightbox por teclado, MathML, downloads, ação de impressão e largura mobile.
+- O proprietário aprovou e encerrou a preparação local. A validação dos headers, do HTTP 404 localizado, do DNS e do HTTPS permanece pendente na hospedagem. A validação de Access será feita com artefatos sintéticos antes de qualquer publicação de currículos privados.
